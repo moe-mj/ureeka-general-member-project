@@ -8,10 +8,11 @@
 
 ## Key Features
 
-- **Socratic AI Tutor**: Integrated with the Google Gemini 2.0 Flash engine, the system acts as a persistent mentor that challenges students to think critically rather than spoon-feeding solutions.
+- **Socratic AI Tutor**: Integrated with the Google Gemini 2.5 Flash-Lite model, the system acts as a persistent mentor that challenges students to think critically rather than spoon-feeding solutions.
 - **Rich Material Rendering**: Native support for **Markdown** and **LaTeX**, ensuring that complex mathematical expressions like $\frac{d}{dx}x^n = nx^{n-1}$ are rendered with professional-grade clarity.
-- **Smart Selection Chat**: A highlight-to-ask feature allows students to select specific, confusing text within a module to trigger a contextualized AI discussion.
-- **Adaptive AI Quiz Generator**: A "Challenge Me" feature that generates dynamic quizzes based on the current module's content to verify the user's comprehension.
+- **Smart Selection Chat**: Highlight any passage in a lesson, by mouse or touch, and ask Acel about it. The chat opens beside the lesson and the passage stays marked while you talk.
+- **AI Quiz**: "Quiz me" at the end of a lesson asks one question about it, and Acel holds back the answer until you solve it.
+- **Lesson Curve**: The dashboard plots the lessons of your current course as points on a curve and opens the next unfinished one.
 
 ---
 
