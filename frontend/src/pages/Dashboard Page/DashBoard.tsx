@@ -1,174 +1,103 @@
-import '../../styles/legacy.css';
+import { Link } from 'react-router-dom';
+import TopBar from '../../components/TopBar/TopBar';
+import CourseRow from '../../components/Courses/CourseRow';
+import LessonCurve from '../../components/Courses/LessonCurve';
+import { useCourses } from '../../components/Courses/useCourses';
+import type { Course } from '../../components/Courses/useCourses';
 import './DashBoard.css';
-import Card from '../../components/Course Card/course-card';
-import { useAuth } from '../../context/AuthContext';
-import { Link, useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
-import api from '../../services/api';
 
-interface Course {
-  id: string;
-  title: string;
-  description: string;
-  createdAt: string;
+/** The course to put in front: one already underway, then one not started. */
+function pickLead(courses: Course[]) {
+  const open = courses.filter((course) => course.next && !course.problem);
+  return open.find((course) => course.doneCount > 0) ?? open[0];
 }
 
-interface User {
-  id: number;
-  email: string;
-  name: string;
-}
+function Lead({ courses }: { courses: Course[] }) {
+  const lead = pickLead(courses);
 
-function Dashboard() {
-  const { logout } = useAuth();
-  const navigate = useNavigate();
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [progressPercent, setProgressPercent] = useState<Record<string, number>>({});
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const [userRes, coursesRes] = await Promise.all([
-          api.get<User>('/api/auth/user'),
-          api.get<Course[]>('/api/learning'),
-        ]);
-
-        setUser(userRes.data);
-        setCourses(Array.isArray(coursesRes.data) ? coursesRes.data : []);
-      } catch (err: any) {
-        console.error('Fetch error:', err);
-        setError('Failed to load data, login again');
-        if (err.response?.status === 401) {
-          localStorage.removeItem('token');
-          logout();
-          navigate('/');
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [logout, navigate]);
-
-  useEffect(() => {
-    const fetchProgressForCourses = async () => {
-      if (courses.length === 0) {
-        return;
-      }
-      const progressMap: Record<string, number> = {};
-
-      const promises = courses.map(async (course) => {
-        try {
-          const modulesRes = await api.get(`/api/learning/${course.id}/modules`);
-          const modules = modulesRes.data;
-          const totalModules = modules.length;
-          if (totalModules === 0) {
-            progressMap[course.id] = 0;
-            return;
-          }   
-
-          const progressRes = await api.get(`/api/progress/course/${course.id}`);
-          const completedModules = progressRes.data.filter((p: any) => p.isCompleted).length;
-          const percent = Math.round((completedModules / totalModules) * 100);
-          progressMap[course.id] = percent;
-        } catch (err) {
-          console.error(`Error fetching progress for course ${course.id}`, err);
-          progressMap[course.id] = 0;
-        }
-      });
-
-      await Promise.all(promises);
-      setProgressPercent(progressMap);
-    };
-
-    fetchProgressForCourses();
-  }, [courses]);
-
-  const handleLogOut = () => {
-    localStorage.removeItem('token');
-    logout();
-    navigate('/');
-  };
-
-  const handleContinue = async (courseId: string) => {
-    try {
-      const modulesRes = await api.get(`/api/learning/${courseId}/modules`);
-      const modules = modulesRes.data;
-
-      if (!modules || modules.length === 0) {
-        alert('Belum ada modul untuk course ini.');
-        return;
-      }
-
-      const firstModule = modules[0];
-      navigate(`/module/${firstModule.id}`);
-    } catch (error) {
-      console.error('Gagal mengambil module:', error);
-      alert('Gagal memuat modul. Silakan coba lagi.');
-    }
-  };
-
-  if (loading) {
+  if (lead?.next) {
+    const { title, lessons, doneCount, next } = lead;
     return (
-      <div className="dashboard-wrapper" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <h2 style={{ color: 'var(--text-dim)', fontFamily: "Bitcount Grid Double"}}>Loading Dashboard..</h2>
+      <div className="lead">
+        <div className="lead-text">
+          <p className="lead-course">{title}</p>
+          <h1>{next.title}</h1>
+          <p className="lead-count">
+            {doneCount === 0
+              ? `First of ${lessons.length} ${lessons.length === 1 ? 'lesson' : 'lessons'}`
+              : `${doneCount} of ${lessons.length} lessons done`}
+          </p>
+          <Link className="lead-action" to={`/module/${next.id}`}>
+            {doneCount === 0 ? 'Start lesson' : 'Continue lesson'}
+          </Link>
+        </div>
+        <LessonCurve lessons={lessons} nextId={next.id} />
       </div>
     );
   }
 
-  if (error) {
+  const allLoaded = courses.every((course) => !course.problem);
+  const finished = allLoaded && courses.find((course) => course.lessons.length > 0 && !course.next);
+  if (finished) {
     return (
-      <div className="dashboard-wrapper" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '20px' }}>
-        <h2 style={{ color: '#ef4444' }}>{error}</h2>
-        <button onClick={handleLogOut} className="logout-btn">
-          Kembali ke Login
-        </button>
+      <div className="lead">
+        <div className="lead-text">
+          <p className="lead-course">{finished.title}</p>
+          <h1>You’ve finished every lesson</h1>
+          <p className="lead-count">Open any point on the curve to go over it again.</p>
+        </div>
+        <LessonCurve lessons={finished.lessons} />
       </div>
     );
   }
 
   return (
-    <div className="dashboard-wrapper">
-      <header className="dashboard-header">
-        <div className="header-content">
-          <h1>
-            Hai, {user?.name}! <br />
-          </h1>
-          <h2 id = "mokonz">
-            Learning is fun with AI
-          </h2>
-          <p className="subtitle">
-            Keep up the great work! Here is your progress.
-          </p>
-        </div>
-        <button className="logout-btn" onClick={handleLogOut}>
-          Logout
-        </button>
-      </header>
+    <div className="lead-text">
+      <h1>Your courses</h1>
+    </div>
+  );
+}
 
-      <main className="dashboard-content">
-        <div className="courses-grid">
-          {courses.map((course) => (
-            <Card
-              key={course.id}
-              title={course.title}
-              lesson={course.description}
-              status={progressPercent[course.id] ?? 0}
-              image={`https://placehold.co/48x48/8b5cf6/white?text=${course.title.charAt(0)}`}
-              onContinue={() => handleContinue(course.id)}
-            />
-          ))}
-        </div>
+function Dashboard() {
+  const { state, reload } = useCourses();
+  const courses = state.status === 'ready' ? state.courses : [];
 
-        <footer className="dashboard-footer">
-          <Link to="/startcd" className="view-all-link">View All Learning Paths</Link>
-        </footer>
-      </main>
+  return (
+    <div className="dashboard">
+      <title>Your courses | AcelAcademy</title>
+      <div className="dashboard-top">
+        <TopBar />
+        {state.status === 'loading' && (
+          <div className="lead-text" role="status">
+            <p className="lead-wait">Opening your courses…</p>
+          </div>
+        )}
+        {state.status === 'error' && (
+          <div className="lead-text" role="alert">
+            <h1>Your courses didn’t load</h1>
+            <p className="lead-count">Check your connection, then try again. Your progress is saved.</p>
+            <button type="button" className="lead-action" onClick={reload}>Try again</button>
+          </div>
+        )}
+        {state.status === 'ready' && courses.length === 0 && (
+          <div className="lead-text">
+            <h1>No courses yet</h1>
+            <p className="lead-count">New courses show up here as soon as they’re added.</p>
+            <button type="button" className="lead-action" onClick={reload}>Check again</button>
+          </div>
+        )}
+        {courses.length > 0 && <Lead courses={courses} />}
+      </div>
+      {courses.length > 0 && (
+        <main className="dashboard-courses">
+          <h2>All courses</h2>
+          <ul>
+            {courses.map((course) => (
+              <CourseRow key={course.id} course={course} />
+            ))}
+          </ul>
+        </main>
+      )}
     </div>
   );
 }

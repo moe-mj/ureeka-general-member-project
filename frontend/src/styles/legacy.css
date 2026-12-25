@@ -1,8 +1,8 @@
-/* Base styles the dashboard and lesson pages still rely on.
-   Remove once both are moved to the tokens in index.css. */
+/* Base styles the lesson page still relies on.
+   Remove once it is moved to the tokens in index.css. */
 @import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Comfortaa:wght@300..700&display=swap');
 
-.dashboard-wrapper,
+
 .module-layout,
 .module-loading,
 .module-error {

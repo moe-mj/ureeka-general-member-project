@@ -1,241 +1,454 @@
-:root {
-  --primary-accent: #8b5cf6;
-  --bg-dark: #0f172a;
-  --card-bg: #1e293b;
-  --text-main: #f8fafc;
-  --text-dim: #94a3b8;
-  --card-border: rgba(255, 255, 255, 0.08);
+.dashboard {
+  --edge: max(24px, calc((100vw - 1240px) / 2));
 }
 
-.dashboard-wrapper {
-  background-color: var(--bg-dark);
-  min-height: 100vh;
-  color: var(--text-main);
-  padding: 40px 5%; /* Disesuaikan agar jaraknya lebih pas */
-}
+/* Graph paper band: the next lesson */
 
-/* 1) Header & Logout Fix (Flexbox) */
-.dashboard-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center; /* Diubah ke center agar sejajar */
-  margin-bottom: 50px;
-  gap: 20px;
-}
-
-.header-content h1 {
-  color: var(--text-main);
-  font-size: 2.2rem;
-  margin: 0 0 8px 0;
-  line-height: 1.2;
-  letter-spacing: -0.5px;
-  font-family: "Comfortaa", sans-serif;
-}
-
-.header-content h2 {
-  color: var(--text-main);
-  font-size: 2.2rem;
-  margin: 0 0 8px 0;
-  line-height: 1.2;
-  letter-spacing: -0.5px;
-  font-family: "Comfortaa", sans-serif;
-}
-
-#mokonz{
-  color: var(--text-main);
-  font-size: 2.2rem;
-  margin: 0 0 8px 0;
-  line-height: 1.2;
-  letter-spacing: -0.5px;
-  font-family: "Bitcount Grid Double", system-ui;
-}
-
-
-.subtitle {
-  color: var(--text-dim);
-  font-size: 1.05rem;
-  margin: 0;
-}
-
-.logout-btn {
-  /* position: absolute dihapus agar responsif */
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--card-border);
-  color: white;
-  padding: 10px 24px;
-  border-radius: 12px;  
-  cursor: pointer;
-  font-weight: 500;
-  transition: all 0.2s ease;
-  white-space: nowrap; /* Mencegah teks turun ke bawah */
-}
-
-.logout-btn:hover {
-  background: #ef4444;
-  border-color: #ef4444;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2); /* Tambahan shadow glow merah */
-}
-
-/* 2) Grid and Card Spacing */
-.courses-grid {
-  display: grid;
-  /* minmax diturunkan ke 280px agar muat di layar HP sempit */
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  margin-bottom: 60px;
-}
-
-.course-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 20px;
-  padding: 28px;
+.dashboard-top {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  transition: all 0.3s ease;
+  min-height: min(600px, 68svh);
+  padding: 32px var(--edge) 0;
+  background-color: var(--marker);
+  background-image:
+    linear-gradient(var(--marker-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--marker-grid) 1px, transparent 1px);
+  background-position: 50% 0;
+  background-size: 56px 56px;
 }
 
-.course-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--primary-accent);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 20px rgba(139, 92, 246, 0.1);
+.lead {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 32px;
 }
 
-.course-card-top {
-  display: flex;
-  gap: 16px;
+.lead-text {
+  align-self: center;
+  margin-block: auto;
+  padding: 40px 0 56px;
+}
+
+.dashboard-top > .lead-text {
+  align-self: flex-start;
+}
+
+.lead-course {
+  font-size: 18px;
+}
+
+.lead-text h1 {
+  max-width: 14em;
+  margin: 8px 0 16px;
+  font-size: clamp(36px, 4.4vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+}
+
+.lead-count {
+  font-size: 18px;
+}
+
+.lead-wait {
+  font: 600 28px/1.2 var(--font-display);
+  animation: wait-in 200ms 250ms both;
+}
+
+@keyframes wait-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.lead-action {
+  display: inline-flex;
   align-items: center;
-}
-
-.course-card-icon {
-  width: 48px;
-  height: 48px;
-  background: var(--primary-accent);
-  border-radius: 14px;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.course-card-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.course-info h3 {
-  text-align: left;
-  font-size: 1.25rem;
-}
-
-.course-info p {
-  text-align: left;
-  color: var(--text-dim);
-  font-size: 0.9rem;
-  margin: 0;
-}
-
-.course-info span {
-  color: var(--text-main);
-  font-weight: 500;
-}
-
-/* Progress Styling */
-.progress-section {
-  width: 100%;
-  margin-top: auto; /* Mendorong progress bar ke bawah jika teks pendek */
-}
-
-.progress-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  margin-bottom: 10px;
-  color: var(--text-dim);
-}
-
-.status-text {
-  color: var(--primary-accent);
-  font-weight: 600;
-}
-
-.course-progress-bar {
-  background: rgba(255, 255, 255, 0.05);
-  height: 8px;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  background: linear-gradient(90deg, var(--primary-accent), #a78bfa);
-  height: 100%;
-  border-radius: 20px;
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
-}
-
-.btn-course-continue {
-  background: var(--primary-accent);
-  color: white;
-  border: none;
-  padding: 14px;
-  border-radius: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  margin-top: 16px;
-}
-
-.btn-course-continue:hover {
-  background: #7c3aed; 
-  transform: translateY(-2px);
-}
-
-.dashboard-footer {
-  padding: 20px 0;
-}
-
-.view-all-link {
-  display: inline-block;
-  color: var(--text-main);
-  background: rgba(139, 92, 246, 0.1);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  padding: 12px 32px;
-  border-radius: 30px;
+  height: 56px;
+  margin-top: 32px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 18px/1 var(--font-display);
   text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 160ms var(--ease), transform 120ms var(--ease);
+}
+
+.lead-action:hover {
+  background: var(--ink-hover);
+}
+
+.lead-action:active {
+  transform: scale(0.985);
+}
+
+/* Lessons as points on the curve */
+
+.curve {
+  position: relative;
+  min-height: 360px;
+}
+
+.curve svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.curve path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve .curve-axis {
+  stroke-width: 1.5;
+}
+
+.curve .curve-ahead {
+  stroke-width: 2;
+  stroke-dasharray: 2 8;
+}
+
+.curve .curve-done {
+  stroke-width: 6;
+  animation: curve-draw 800ms var(--ease) both;
+}
+
+@keyframes curve-draw {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% -10% -10% 0);
+  }
+}
+
+.curve ol {
+  /* Points shrink before they can touch each other */
+  --hit: clamp(24px, calc(80cqw / var(--count)), 48px);
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.curve {
+  container-type: inline-size;
+}
+
+.curve li {
+  position: absolute;
+}
+
+.curve-point {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--hit);
+  height: var(--hit);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.curve-dot {
+  display: grid;
+  place-items: center;
+  width: min(32px, calc(var(--hit) - 2px));
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--marker);
+  font: 600 14px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 160ms var(--ease);
+}
+
+.curve-point:hover .curve-dot {
+  background: #fff;
+}
+
+.curve-point.is-done .curve-dot {
+  background: var(--ink);
+  color: #fff;
+}
+
+.curve-point.is-done:hover .curve-dot {
+  background: var(--ink-hover);
+}
+
+.curve-point.is-next .curve-dot,
+.curve-point.is-next:hover .curve-dot {
+  width: min(44px, var(--hit));
+  border-color: var(--pencil);
+  background: var(--pencil);
+  color: #fff;
+  font-size: 18px;
+}
+
+.curve-title {
+  position: absolute;
+  right: 50%;
+  bottom: calc(100% + 4px);
+  z-index: 1;
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms var(--ease);
+}
+
+.curve-title.opens-right {
+  right: auto;
+  left: 50%;
+}
+
+.curve-point:hover,
+.curve-point:focus-visible {
+  z-index: 2;
+}
+
+.curve li:has(.curve-point:hover, .curve-point:focus-visible) {
+  z-index: 2;
+}
+
+.curve-point:hover .curve-title,
+.curve-point:focus-visible .curve-title {
+  opacity: 1;
+}
+
+/* Paper: every course */
+
+.dashboard-courses {
+  padding: 56px var(--edge) 80px;
+}
+
+.dashboard-courses h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.dashboard-courses > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(200px, 1fr) 128px;
+  align-items: center;
+  gap: 8px 48px;
+  padding: 28px 0 16px;
+}
+
+.course + .course {
+  border-top: 1px solid #d5dbe5;
+}
+
+.course h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.course-about {
+  max-width: 60ch;
+  margin-top: 4px;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.course-progress p {
+  font-variant-numeric: tabular-nums;
+}
+
+.course-ticks {
+  display: flex;
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.course-ticks span {
+  flex: 1;
+  height: 10px;
+  border-radius: 2px;
+  background: #d5dbe5;
+}
+
+.course-ticks .is-done {
+  background: var(--ink);
+}
+
+.course-ticks .is-next {
+  background: var(--marker);
+}
+
+.course-action {
+  display: grid;
+  place-items: center;
+  grid-column: 3;
+  height: 44px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  color: var(--ink);
   font-weight: 500;
-  transition: all 0.3s ease;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
 }
 
-.view-all-link:hover {
-  background: var(--primary-accent);
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+.course-action:hover {
+  background: var(--marker);
 }
 
-@media (max-width: 768px) {
-  .dashboard-wrapper {
-    padding: 30px 20px;
+.course-lessons {
+  grid-column: 1 / -1;
+}
+
+.course-lessons summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 6px;
+  color: var(--ink-muted);
+  list-style: none;
+  cursor: pointer;
+}
+
+.course-lessons summary::-webkit-details-marker {
+  display: none;
+}
+
+.course-lessons summary:hover {
+  color: var(--ink);
+}
+
+.course-lessons summary svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform 160ms var(--ease);
+}
+
+.course-lessons[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.course-lessons ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+
+.course-lessons li {
+  padding: 8px 0 8px 8px;
+}
+
+.course-lessons li::marker {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.course-lessons li a {
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--marker), var(--marker)) 0 100% / 0 100% no-repeat;
+  transition: background-size 200ms var(--ease);
+}
+
+.course-lessons li a:hover {
+  background-size: 100% 100%;
+}
+
+.course-lessons li span {
+  margin-left: 12px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .dashboard {
+    --edge: 20px;
   }
 
-  .dashboard-header {
+  .dashboard-top {
+    min-height: 0;
+    padding-top: 20px;
+    background-size: 40px 40px;
+  }
+
+  .lead {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+    gap: 0;
   }
 
-  .header-content h1 {
-    text-align: left;
-    font-size: 1.8rem;
+  .lead-text {
+    align-self: start;
+    margin: 0;
+    padding: 40px 0 24px;
   }
 
-  .logout-btn {
-    width: 100%; 
-    text-align: center;
+  .lead-action {
+    margin-top: 24px;
   }
 
-  .courses-grid {
-    gap: 20px;
+  .curve {
+    min-height: 0;
+    height: 260px;
+  }
+
+  .curve-dot {
+    font-size: 12px;
+  }
+
+  .dashboard-courses {
+    padding-block: 40px 56px;
+  }
+
+  .course {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  .course-action {
+    grid-column: 1;
+  }
+
+  .course-lessons {
+    margin-top: -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curve .curve-done,
+  .lead-wait {
+    animation: none;
+  }
+
+  .dashboard *,
+  .topbar * {
+    transition: none;
   }
 }
