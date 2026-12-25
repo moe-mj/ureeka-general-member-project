@@ -59,7 +59,8 @@ cd backend
 npm install
 npx prisma generate
 # Create a .env file with:
-# DATABASE_URL, JWT_SECRET, GEMINI_API_KEY, PORT (see env.example)
+# DATABASE_URL, JWT_SECRET, GEMINI_API_KEY, PORT (see .env.example)
+# ADMIN_USER_IDS lists the user ids that may add courses; empty means nobody
 npm run start:dev
 ```
 

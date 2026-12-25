@@ -7,6 +7,9 @@ import { PrismaService } from '../prisma/prisma.service';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 
+// Compared against when the email is unknown, so both cases take equally long.
+const UNKNOWN_USER_HASH = bcrypt.hashSync('no such user', 10);
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -43,13 +46,12 @@ export class AuthService {
     const { email, password } = data;
 
     const user = await this.prisma.user.findUnique({ where: { email } });
-    if (!user) {
-      throw new UnauthorizedException('Email not found!');
-    }
-
-    const isPasswordValid = await bcrypt.compare(password, user.password);
-    if (!isPasswordValid) {
-      throw new UnauthorizedException('Wrong Password');
+    const isPasswordValid = await bcrypt.compare(
+      password,
+      user?.password ?? UNKNOWN_USER_HASH,
+    );
+    if (!user || !isPasswordValid) {
+      throw new UnauthorizedException('Wrong email or password');
     }
 
     const payload = { sub: user.id, email: user.email };

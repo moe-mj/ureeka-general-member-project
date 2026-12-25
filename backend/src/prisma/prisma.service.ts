@@ -5,6 +5,10 @@ import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 @Injectable()
 export class PrismaService extends PrismaClient {
   constructor() {
+    // A database on this machine uses a self-signed certificate.
+    const isLocal = ['localhost', '127.0.0.1', '::1'].includes(
+      process.env.DATABASE_HOST ?? '',
+    );
     const adapter = new PrismaMariaDb({
       host: process.env.DATABASE_HOST,
       user: process.env.DATABASE_USER,
@@ -14,7 +18,7 @@ export class PrismaService extends PrismaClient {
       connectionLimit: 5,
       ssl: {
         minVersion: 'TLSv1.2',
-        rejectUnauthorized: false,
+        rejectUnauthorized: !isLocal,
       },
     });
     super({ adapter });

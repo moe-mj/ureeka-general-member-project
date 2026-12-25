@@ -2,6 +2,7 @@ import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { LearningService } from './learning.service';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../jwt/jwt-auth.guard';
+import { AdminGuard } from '../jwt/admin.guard';
 import { CreateLearningDto } from './dto/learning.dto';
 
 @ApiTags('Learning')
@@ -21,6 +22,7 @@ export class LearningController {
     return this.learningService.getCourseById(id);
   }
 
+  @UseGuards(AdminGuard)
   @Post()
   createCourse(@Body() body: CreateLearningDto) {
     return this.learningService.createCourse(body);
