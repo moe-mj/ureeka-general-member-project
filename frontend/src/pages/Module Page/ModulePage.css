@@ -469,6 +469,8 @@
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-color: rgb(255 255 255 / 0.35) transparent;
+  scrollbar-width: thin;
   padding: 12px 24px 24px;
 }
 
