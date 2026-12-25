@@ -4,6 +4,8 @@
   place-content: center;
   justify-items: center;
   gap: 16px;
+  padding: 24px;
+  text-align: center;
   background: var(--marker);
   /* Skips the flash when the page is ready almost at once */
   animation: loader-in 200ms 150ms both;
@@ -11,6 +13,28 @@
 
 .page-loader-text {
   font-size: 16px;
+}
+
+.page-loader-retry {
+  height: 52px;
+  margin-top: 8px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 17px/1 var(--font-display);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 160ms var(--ease), transform 120ms var(--ease);
+}
+
+.page-loader-retry:hover {
+  background: var(--ink-hover);
+}
+
+.page-loader-retry:active {
+  transform: scale(0.985);
 }
 
 @keyframes loader-in {

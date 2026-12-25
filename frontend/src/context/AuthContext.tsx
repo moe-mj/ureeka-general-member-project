@@ -1,6 +1,7 @@
-import React, { createContext, useState, useContext, useEffect, type ReactNode } from 'react';
+import React, { createContext, useCallback, useState, useContext, useEffect, type ReactNode } from 'react';
 import { isAxiosError } from 'axios';
 import api from '../services/api';
+import PageLoader from '../components/Loader/PageLoader';
 
 interface User {
   id: string;
@@ -30,19 +31,30 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(() => localStorage.getItem('token') !== null);
 
-  useEffect(() => {
+  const [unreachable, setUnreachable] = useState(false);
+
+  const checkSession = useCallback(() => {
     if (!localStorage.getItem('token')) return;
 
     api.get('/api/auth/user')
       .then(response => {
         setUser(response.data);
       })
-      .catch(() => {
-        localStorage.removeItem('token');
-        setUser(null);
+      .catch((error) => {
+        // Only a rejected token ends the session. A dropped connection or a server error doesn't.
+        if (isAxiosError(error) && error.response?.status === 401) localStorage.removeItem('token');
+        else setUnreachable(true);
       })
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(checkSession, [checkSession]);
+
+  const retry = () => {
+    setUnreachable(false);
+    setLoading(true);
+    checkSession();
+  };
 
   const register = async (name: string, email: string, password: string) => {
     try {
@@ -72,7 +84,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const value = { user, loading, login, register, logout };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={value}>{unreachable ? <PageLoader onRetry={retry} /> : children}</AuthContext.Provider>;
 };
 
 export const useAuth = (): AuthContextType => {
