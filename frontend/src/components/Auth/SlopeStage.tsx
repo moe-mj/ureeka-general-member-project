@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { KeyboardEvent, PointerEvent } from 'react';
+import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 
 /* The curve is y = x²/4. P stays at x = 2; the learner drags Q. */
 const P = 2;
@@ -8,7 +8,8 @@ const Q_MAX = 4.7;
 const Q_START = 4.2;
 const LEFT = 0.7; // least paper left of the y axis, in units
 const RIGHT = 6.95; // units kept right of it; extra width goes to the left, under the headline
-const BELOW = 0.8; // units of paper under the x axis
+const ABOVE = 6.6; // units of paper over the x axis
+const ASK_ROOM = 124; // px under the axis for Acel's question, when it sits on the graph
 
 const f = (x: number) => (x * x) / 4;
 const slopeTo = (q: number) => (q + P) / 4; // stays defined when Q sits on P
@@ -56,10 +57,12 @@ function SlopeStage() {
   }, []);
 
   const { w, h } = size;
-  const unit = Math.min(w / 7.2, h / 7.4);
+  const onGraph = h >= 560; // in the stacked layout the question has its own strip
+  const unit = Math.min(w / 7.2, onGraph ? (h - ASK_ROOM) / ABOVE : h / 7.4);
+  const below = onGraph ? ASK_ROOM : 0.8 * unit;
   const left = unit ? Math.max(LEFT, w / unit - RIGHT) : LEFT;
   const px = (x: number) => (x + left) * unit;
-  const py = (y: number) => h - (y + BELOW) * unit;
+  const py = (y: number) => h - below - y * unit;
 
   const slope = slopeTo(q);
   const line = (x: number) => f(P) + slope * (x - P);
@@ -101,6 +104,7 @@ function SlopeStage() {
   };
 
   const landed = q === P;
+  const askLeft = Math.max(px(P) + 112, w - 380);
 
   return (
     <>
@@ -143,7 +147,7 @@ function SlopeStage() {
             </svg>
             <p
               className="stage-slope"
-              style={{ transform: `translate(${Math.min(px(q) + 28, w - 88)}px, ${py(f(q)) + 4}px)` }}
+              style={{ transform: `translate(${Math.min(px(q) + 28, w - 88)}px, ${Math.min(py(f(q)) + 4, h - 60)}px)` }}
               aria-hidden="true"
             >
               Slope <strong>{slope.toFixed(2)}</strong>
@@ -151,7 +155,7 @@ function SlopeStage() {
           </>
         )}
       </div>
-      <div className="stage-ask" aria-live="polite">
+      <div className="stage-ask" style={{ '--ask-left': `${askLeft}px` } as CSSProperties} aria-live="polite">
         <span className="stage-ask-name">Acel asks</span>
         <p key={questionFor(q)} className={landed ? 'stage-question is-landed' : 'stage-question'}>
           {questionFor(q)}
