@@ -3,12 +3,17 @@ import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from "react-
 import Login from "./pages/Login Page/Login";
 import Register from "./pages/Register Page/Register";
 import AuthLayout from "./components/Auth/AuthLayout";
+import { loadDashboard, loadLessonPage } from "./lazyPages";
 import PageLoader from "./components/Loader/PageLoader";
 import { GuestGuard } from "./components/Guards/GuestGuard";
 import { UserGuard } from "./components/Guards/UserGuard";
 
-const Dashboard = lazy(() => import("./pages/Dashboard Page/DashBoard"));
-const ModulePage = lazy(() => import("./pages/Module Page/ModulePage"));
+const Dashboard = lazy(loadDashboard);
+const ModulePage = lazy(loadLessonPage);
+
+// Start on the page's code while the session is still being checked.
+if (window.location.pathname.startsWith("/module/")) loadLessonPage();
+else if (window.location.pathname === "/dashboard") loadDashboard();
 
 export const routes = [
   {

@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import TopBar from '../../components/TopBar/TopBar';
 import CourseRow from '../../components/Courses/CourseRow';
 import LessonCurve from '../../components/Courses/LessonCurve';
 import { useCourses } from '../../components/Courses/useCourses';
 import type { Course } from '../../components/Courses/useCourses';
+import { loadLessonPage } from '../../lazyPages';
 import './DashBoard.css';
 
 /** The course to put in front: one already underway, then one not started. */
@@ -18,7 +20,7 @@ function Lead({ courses }: { courses: Course[] }) {
   if (lead?.next) {
     const { title, lessons, doneCount, next } = lead;
     return (
-      <div className="lead">
+      <section className="lead" aria-label="Next lesson">
         <div className="lead-text">
           <p className="lead-course">{title}</p>
           <h1>{next.title}</h1>
@@ -32,7 +34,7 @@ function Lead({ courses }: { courses: Course[] }) {
           </Link>
         </div>
         <LessonCurve lessons={lessons} nextId={next.id} />
-      </div>
+      </section>
     );
   }
 
@@ -40,14 +42,14 @@ function Lead({ courses }: { courses: Course[] }) {
   const finished = allLoaded && courses.find((course) => course.lessons.length > 0 && !course.next);
   if (finished) {
     return (
-      <div className="lead">
+      <section className="lead" aria-label="Finished course">
         <div className="lead-text">
           <p className="lead-course">{finished.title}</p>
           <h1>You’ve finished every lesson</h1>
           <p className="lead-count">Open any point on the curve to go over it again.</p>
         </div>
         <LessonCurve lessons={finished.lessons} />
-      </div>
+      </section>
     );
   }
 
@@ -61,6 +63,11 @@ function Lead({ courses }: { courses: Course[] }) {
 function Dashboard() {
   const { state, reload } = useCourses();
   const courses = state.status === 'ready' ? state.courses : [];
+
+  // Fetch the lesson page once the courses are up, so opening one is instant.
+  useEffect(() => {
+    if (state.status === 'ready') loadLessonPage();
+  }, [state.status]);
 
   return (
     <div className="dashboard">

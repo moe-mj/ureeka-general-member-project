@@ -45,6 +45,20 @@ function LessonView({ course, index, onDone }: LessonViewProps) {
 
   useEffect(() => () => markPassage(null), []);
 
+  // Formulas too wide for the page scroll sideways; let the keyboard reach those.
+  useEffect(() => {
+    const area = text.current;
+    if (!area) return;
+    const update = () =>
+      area.querySelectorAll<HTMLElement>('.katex-display').forEach((formula) => {
+        if (formula.scrollWidth > formula.clientWidth) formula.tabIndex = 0;
+        else formula.removeAttribute('tabindex');
+      });
+    const observer = new ResizeObserver(update);
+    observer.observe(area);
+    return () => observer.disconnect();
+  }, []);
+
   const askAboutPassage = () => {
     if (!picked || chat.status === 'waiting') return;
     const { range } = picked;
@@ -93,19 +107,19 @@ function LessonView({ course, index, onDone }: LessonViewProps) {
       <title>{`${lesson.title} | AcelAcademy`}</title>
       <div className="lesson-top">
         <TopBar />
-        <div className="lesson-heading">
+        <section className="lesson-heading" aria-labelledby="lesson-title">
           <Link className="lesson-back" to="/dashboard">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M10 3.5 5.5 8l4.5 4.5" />
             </svg>
             Your courses
           </Link>
-          <h1>{lesson.title}</h1>
+          <h1 id="lesson-title">{lesson.title}</h1>
           <p>
             {course.title && `${course.title}, `}
             {course.title ? 'lesson' : 'Lesson'} {index + 1} of {course.lessons.length}
           </p>
-        </div>
+        </section>
       </div>
 
       <div className="lesson-page">
