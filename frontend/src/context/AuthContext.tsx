@@ -1,4 +1,5 @@
 import React, { createContext, useState, useContext, useEffect, type ReactNode } from 'react';
+import { isAxiosError } from 'axios';
 import api from '../services/api';
 
 interface User {
@@ -15,18 +16,22 @@ interface AuthContextType {
   logout: () => void;
 }
 
+// The API sends one message or, for validation errors, a list of them.
+const messageFrom = (error: unknown, fallback: string) => {
+  if (!isAxiosError(error)) return fallback;
+  if (!error.response) return 'Can’t reach the server. Check your connection and try again.';
+  const message = error.response.data?.message;
+  return (Array.isArray(message) ? message.join('. ') : message) || fallback;
+};
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => localStorage.getItem('token') !== null);
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (!token) {
-      setLoading(false);
-      return;
-    }
+    if (!localStorage.getItem('token')) return;
 
     api.get('/api/auth/user')
       .then(response => {
@@ -42,9 +47,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const register = async (name: string, email: string, password: string) => {
     try {
       await api.post('/api/auth/register', { name, email, password });
-    } catch (error: any) {
-      const message = error.response?.data?.message || 'Registration failed';
-      throw new Error(message);
+    } catch (error) {
+      throw new Error(messageFrom(error, 'Registration failed'), { cause: error });
     }
   };
 
@@ -56,9 +60,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         localStorage.setItem('token', accessToken);
         setUser(userFinal);
       }
-    } catch (error: any) {
-      const message = error.response?.data?.message || 'Login failed';
-      throw new Error(message);
+    } catch (error) {
+      throw new Error(messageFrom(error, 'Login failed'), { cause: error });
     }
   };
 

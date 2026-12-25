@@ -11,6 +11,8 @@
     "start": "vite preview --host"
   },
   "dependencies": {
+    "@fontsource-variable/funnel-display": "6.0.0",
+    "@fontsource-variable/funnel-sans": "6.0.0",
     "axios": "^1.14.0",
     "katex": "^0.16.45",
     "react": "^19.2.4",

@@ -1,17 +1,26 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import Login from "./pages/Login Page/Login";
 import Register from "./pages/Register Page/Register";
-import Dashboard from "./pages/Dashboard Page/DashBoard";
+import AuthLayout from "./components/Auth/AuthLayout";
+import PageLoader from "./components/Loader/PageLoader";
 import { GuestGuard } from "./components/Guards/GuestGuard";
 import { UserGuard } from "./components/Guards/UserGuard";
-import ModulePage from "./pages/Module Page/ModulePage";
+
+const Dashboard = lazy(() => import("./pages/Dashboard Page/DashBoard"));
+const ModulePage = lazy(() => import("./pages/Module Page/ModulePage"));
 
 export const routes = [
-  { path: "/", element: (<GuestGuard><Login /></GuestGuard>) },
-  { path: "/register", element: (<GuestGuard><Register /></GuestGuard>) },
-  { path: "/dashboard", element: (<UserGuard> <Dashboard /></UserGuard>) },
-  { path: '/module/:moduleId', element: (<UserGuard><ModulePage /></UserGuard>) },
-  { path: '*', element: <Navigate to="/dashboard" /> }
+  {
+    element: (<GuestGuard><AuthLayout /></GuestGuard>),
+    children: [
+      { path: "/", element: <Login /> },
+      { path: "/register", element: <Register /> },
+    ],
+  },
+  { path: "/dashboard", element: (<UserGuard><Suspense fallback={<PageLoader />}><Dashboard /></Suspense></UserGuard>) },
+  { path: "/module/:moduleId", element: (<UserGuard><Suspense fallback={<PageLoader />}><ModulePage /></Suspense></UserGuard>) },
+  { path: "*", element: <Navigate to="/dashboard" /> }
 ];
 
 const router = createBrowserRouter(routes);

@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import '../../styles/legacy.css';
 import 'katex/dist/katex.min.css';
 import api from '../../services/api';
 import './ModulePage.css';

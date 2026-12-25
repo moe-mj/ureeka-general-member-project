@@ -1,0 +1,18 @@
+.page-loader {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: var(--marker);
+  /* Skips the flash when the page is ready almost at once */
+  animation: loader-in 200ms 150ms both;
+}
+
+.page-loader-text {
+  font-size: 16px;
+}
+
+@keyframes loader-in {
+  from { opacity: 0; }
+}

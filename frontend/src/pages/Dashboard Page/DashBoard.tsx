@@ -1,3 +1,4 @@
+import '../../styles/legacy.css';
 import './DashBoard.css';
 import Card from '../../components/Course Card/course-card';
 import { useAuth } from '../../context/AuthContext';

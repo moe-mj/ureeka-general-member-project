@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import '../Login Page/Login.css';
+import Field from '../../components/Auth/Field';
 
-const Register: React.FC = () => {
+function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -13,85 +14,71 @@ const Register: React.FC = () => {
   const navigate = useNavigate();
   const { register } = useAuth();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
-    if (password !== confirmPassword) {
-      setError('Passwords do not match');
+    if (password.length < 6) {
+      setError('Use at least 6 characters for your password');
       return;
     }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters');
+    if (password !== confirmPassword) {
+      setError('The two passwords don’t match');
       return;
     }
     setLoading(true);
     try {
       await register(name, email, password);
-      navigate('/'); 
-    } catch (err: any) {
-      setError(err.message);
+      navigate('/', { state: { registeredEmail: email } });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Registration failed');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>Create Account</h2>
-        <p className="auth-subtitle">Sign up to get started</p>
-        {error && <div className="error-message">{error}</div>}
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label>Full Name</label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              placeholder="John Doe"
-            />
-          </div>
-          <div className="form-group">
-            <label>Email Address</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              placeholder="you@example.com"
-            />
-          </div>
-          <div className="form-group">
-            <label>Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              placeholder="Minimum 6 characters"
-            />
-          </div>
-          <div className="form-group">
-            <label>Confirm Password</label>
-            <input
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-              placeholder="Confirm your password"
-            />
-          </div>
-          <button type="submit" className="auth-button" disabled={loading}>
-            {loading ? 'Creating Account...' : 'Sign Up'}
-          </button>
-        </form>
-        <p className="auth-footer">
-          Already have an account? <Link to="/">Login</Link>
-        </p>
-      </div>
-    </div>
+    <form className="auth-form" onSubmit={handleSubmit}>
+      <title>Create an account | AcelAcademy</title>
+      <h1>Create an account</h1>
+      {error && <p className="auth-note is-error" role="alert">{error}</p>}
+      <Field label="Name" name="name" autoComplete="name" value={name} onValue={setName} required />
+      <Field
+        label="Email"
+        type="email"
+        name="email"
+        autoComplete="email"
+        spellCheck={false}
+        value={email}
+        onValue={setEmail}
+        required
+      />
+      <Field
+        label="Password"
+        hint="At least 6 characters"
+        type="password"
+        name="password"
+        autoComplete="new-password"
+        value={password}
+        onValue={setPassword}
+        required
+      />
+      <Field
+        label="Repeat password"
+        type="password"
+        name="confirm-password"
+        autoComplete="new-password"
+        value={confirmPassword}
+        onValue={setConfirmPassword}
+        required
+      />
+      <button type="submit" className="auth-submit" disabled={loading}>
+        {loading ? 'Creating account…' : 'Create account'}
+      </button>
+      <p className="auth-switch">
+        Already have an account? <Link to="/">Log in</Link>
+      </p>
+    </form>
   );
-};
+}
 
 export default Register;
