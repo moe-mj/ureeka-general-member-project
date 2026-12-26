@@ -60,7 +60,8 @@
   text-underline-offset: 4px;
 }
 
-.lesson svg {
+/* Icons only: KaTeX draws root signs as svg too, and these rules would hide them. */
+.lesson svg:where(:not(.katex svg)) {
   width: 16px;
   height: 16px;
   fill: none;
