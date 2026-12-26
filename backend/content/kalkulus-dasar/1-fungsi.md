@@ -39,6 +39,8 @@ Dari 2 km ke 6 km, tarif naik dari $15$ menjadi $25$, sehingga
 
 $$m = \frac{25 - 15}{6 - 2} = 2{,}5$$
 
+![Grafik tarif ojek berupa garis lurus. Dari 2 km ke 6 km, jarak bertambah 4 dan tarif bertambah 10 ribu rupiah.](/diagrams/tarif-ojek.svg)
+
 Hasilnya sama dengan tarif per kilometer. Pada garis lurus, kemiringan selalu sama di mana pun kamu mengukurnya. Pada kurva, kemiringannya berubah dari satu titik ke titik lain. Cara mengukurnya adalah salah satu pertanyaan utama kalkulus.
 
 ## Coba sendiri

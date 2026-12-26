@@ -21,6 +21,8 @@ $$\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = 4$$
 
 dan membacanya "limit fungsi itu untuk $x$ mendekati $2$ adalah $4$".
 
+![Grafik f(x) berupa garis lurus dengan lubang di titik (2, 4). Dari kiri dan dari kanan, grafik menuju titik yang sama.](/diagrams/limit-lubang.svg)
+
 Limit menggambarkan apa yang terjadi **di sekitar** sebuah titik. Nilai fungsi tepat di titik itu boleh berbeda, bahkan boleh tidak ada.
 
 ## Cara menghitung limit
@@ -45,6 +47,8 @@ Misalkan biaya parkir Rp3.000 untuk durasi sampai 1 jam, lalu langsung menjadi R
 
 - dari kiri, biayanya mendekati $3.000$, ditulis $\lim_{t \to 1^-}$
 - dari kanan, biayanya mendekati $5.000$, ditulis $\lim_{t \to 1^+}$
+
+![Grafik biaya parkir: Rp3.000 sampai 1 jam, lalu melompat ke Rp5.000 setelah lewat 1 jam.](/diagrams/biaya-parkir.svg)
 
 Karena kedua sisi menuju angka yang berbeda, limit di $t = 1$ **tidak ada**. Limit hanya ada jika limit kiri dan limit kanan sama.
 

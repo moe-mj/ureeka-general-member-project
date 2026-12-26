@@ -3,6 +3,7 @@
 Run from frontend/:  python scripts/diagrams.py   (needs: pip install fonttools brotli)
 Text becomes outlines, because an SVG loaded as an image cannot use the page's fonts.
 In labels, *x* is a maths variable, {12} is upright maths, and the rest is Funnel Sans.
+² and ³ inside maths are drawn as raised digits.
 Every figure is 640 x 360, which the lesson page relies on to reserve space.
 """
 import math
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = ROOT.parent / 'node_modules'
 OUT = ROOT / 'public' / 'diagrams'
 INK, YELLOW, RED, GREY = '#182449', '#ffcb2e', '#cf2a1e', '#8a96ab'
+RAISED = {'²': '2', '³': '3'}
 
 FONTS = {
     'text': instantiateVariableFont(
@@ -34,16 +36,17 @@ def label(x, y, markup, anchor='start', size=24, fill=INK):
         font = FONTS[kind]
         scale = size * (1 if kind == 'text' else 1.12) / font['head'].unitsPerEm
         for char in part if kind == 'text' else part[1:-1]:
-            name = font.getBestCmap()[ord(char)]
-            glyphs.append((font, name, width, scale))
-            width += font['hmtx'][name][0] * scale
+            name = font.getBestCmap()[ord(RAISED.get(char, char))]
+            shrink, lift = (0.7, size * 0.4) if char in RAISED else (1, 0)
+            glyphs.append((font, name, width, scale * shrink, lift))
+            width += font['hmtx'][name][0] * scale * shrink
     left = x - {'start': 0, 'middle': width / 2, 'end': width}[anchor]
     assert left >= 0 and left + width <= 640, f'{markup!r} leaves the figure'
     outline = ''
-    for font, name, offset, scale in glyphs:
+    for font, name, offset, scale, lift in glyphs:
         glyph_set = font.getGlyphSet()
         pen = SVGPathPen(glyph_set, ntos=lambda v: f'{v:.1f}'.rstrip('0').rstrip('.'))
-        glyph_set[name].draw(TransformPen(pen, (scale, 0, 0, -scale, left + offset, y)))
+        glyph_set[name].draw(TransformPen(pen, (scale, 0, 0, -scale, left + offset, y - lift)))
         outline += pen.getCommands()
     return f'<path fill="{fill}" d="{outline}"/>'
 
@@ -82,6 +85,19 @@ def circle(center, radius, fill='none', stroke=INK, width=3):
 
 def dot(point):
     return circle(point, 7, fill=RED, stroke='#fff', width=2)
+
+
+def hole(point):
+    return circle(point, 7, fill='#fff')
+
+
+def arrow(start, end, stroke=RED):
+    angle = math.degrees(math.atan2(start[1] - end[1], end[0] - start[0]))
+    return line(start, end, stroke=stroke) + line(at(end, 12, angle + 150), end, at(end, 12, angle - 150), stroke=stroke)
+
+
+def plane(origin, across, up):
+    return lambda x, y: (origin[0] + across * x, origin[1] - up * y)
 
 
 def curve(function, start, end, stroke=INK, width=4):
@@ -205,6 +221,112 @@ def home_to_school():
          label(home[0], home[1] - 18, 'rumah', 'middle', 22), label(school[0], 330, 'sekolah', 'middle', 22))
 
 
+def taxi_fare():
+    o = (90, 310)
+    p = plane(o, 68, 9.5)
+    a, b, corner = p(2, 15), p(6, 25), p(6, 15)
+    save('tarif-ojek', area(a, corner, b), axes(o, o[0], 610, 34, 310),
+         guide((o[0], a[1]), a, (a[0], o[1])), guide((o[0], b[1]), b), guide(corner, (b[0], o[1])),
+         line(p(0, 10), p(7.2, 28), width=4), line(a, corner, b, width=2), dot(a), dot(b),
+         label((a[0] + b[0]) / 2, a[1] + 28, '{6 − 2 = 4}', 'middle', 22), label(b[0] + 12, 134, '{25 − 15 = 10}', size=20),
+         *(label(78, p(0, v)[1] + 8, f'{{{v}}}', 'end', 22) for v in (10, 15, 25)),
+         *(label(p(v, 0)[0], 340, f'{{{v}}}', 'middle', 22) for v in (2, 6)),
+         label(104, 44, 'tarif (ribu rupiah)', size=20), label(608, 299, 'jarak (km)', 'end', 20))
+
+
+def limit_hole():
+    o = (170, 300)
+    p = plane(o, 90, 50)
+    target = p(2, 4)
+    below = lambda x: (p(x, x + 2)[0] + 9, p(x, x + 2)[1] + 17)
+    save('limit-lubang', axes(o, 60, 560, 24, 330), guide((o[0], target[1]), target, (target[0], o[1])),
+         line(p(-1, 1), p(3.4, 5.4), width=4), arrow(below(0.9), below(1.75)), arrow(below(3.1), below(2.25)), hole(target),
+         label(158, 108, '{4}', 'end', 22), label(target[0], 328, '{2}', 'middle', 22),
+         label(552, 326, '*x*', 'end', 22), label(p(3.4, 0)[0] + 12, 40, '*f*{(}*x*{)}', size=22))
+
+
+def parking_fee():
+    o = (110, 300)
+    p = plane(o, 215, 42)
+    save('biaya-parkir', axes(o, o[0], 600, 30, 300), guide((o[0], p(0, 5)[1]), p(1, 5), p(1, 0)),
+         line(p(0, 3), p(1, 3), width=4), line(p(1, 5), p(2.2, 5), width=4), circle(p(1, 3), 7, fill=INK), hole(p(1, 5)),
+         label(98, p(0, 3)[1] + 8, '{3.000}', 'end', 22), label(98, p(0, 5)[1] + 8, '{5.000}', 'end', 22),
+         label(p(1, 0)[0], 330, '{1}', 'middle', 22), label(p(.5, 0)[0], p(0, 3)[1] + 32, 'dari kiri', 'middle', 22, RED),
+         label(p(1.6, 0)[0], p(0, 5)[1] + 32, 'dari kanan', 'middle', 22, RED),
+         label(124, 44, 'biaya (Rp)', size=20), label(598, 289, 'durasi *t* (jam)', 'end', 20))
+
+
+def secant_tangent():
+    o = (90, 320)
+    p = plane(o, 140, 30)
+    touch = p(1, 1)
+    secants = [line(p(1 - 1 / slope, 0), p(3.1, 1 + slope * 2.1), stroke=GREY) for slope in (4, 3)]
+    save('garis-singgung', axes(o, 60, 600, 20, 345), *secants,
+         curve(lambda x: o[1] - 30 * ((x - o[0]) / 140) ** 2, o[0], p(3.12, 0)[0]),
+         line(p(.5, 0), p(3.3, 5.6), stroke=RED, width=4), hole(p(3, 9)), hole(p(2, 4)), dot(touch),
+         label(478, 52, 'garis secan', 'end', 22), label(462, 236, 'garis singgung', size=22, fill=RED),
+         label(300, 180, '*y*{ = }*f*{(}*x*{)}', 'end', 22), label(598, 346, '*x*', 'end', 22), label(78, 36, '*y*', 'end', 22))
+
+
+def absolute_value():
+    o = (320, 285)
+    save('nilai-mutlak', axes(o, 60, 580, 30, 320), line((100, 65), o, (540, 65), width=4), dot(o),
+         label(192, 200, 'kemiringan {−1}', 'end', 22), label(448, 200, 'kemiringan {1}', size=22),
+         label(500, 60, '*y*{ = |}*x*{|}', 'end', 22), label(334, 312, '{0}', size=22), label(578, 312, '*x*', 'end', 22))
+
+
+def peak_and_valley():
+    o = (320, 180)
+    p = plane(o, 110, 50)
+    top, bottom = p(-1, 2), p(1, -2)
+    save('puncak-lembah', axes(o, 60, 580, 20, 340), guide(top, p(-1, 0)), guide(bottom, p(1, 0)),
+         curve(lambda x: o[1] - 50 * (((x - 320) / 110) ** 3 - 3 * (x - 320) / 110), p(-2.08, 0)[0], p(2.08, 0)[0]),
+         *(line((x - 55, y), (x + 55, y), stroke=RED) for x, y in (top, bottom)), dot(top), dot(bottom),
+         label(top[0] - 20, 58, 'maksimum lokal {(−1, 2)}', 'middle', 22), label(bottom[0] + 20, 316, 'minimum lokal {(1, −2)}', 'middle', 22),
+         label(top[0], 206, '{−1}', 'middle', 22), label(bottom[0], 170, '{1}', 'middle', 22),
+         label(112, 140, 'naik', 'end', 22), label(338, 150, 'turun', size=22), label(546, 140, 'naik', size=22))
+
+
+def garden():
+    save('kebun-tembok', area((170, 90), (470, 90), (470, 240), (170, 240)), line((90, 84), (550, 84), stroke=GREY, width=14),
+         line((170, 93), (170, 240), (470, 240), (470, 93), stroke=RED, width=5),
+         label(320, 60, 'tembok', 'middle'), label(150, 174, '*x*', 'end', 28), label(490, 174, '*x*', size=28),
+         label(320, 280, '{40 − 2}*x*', 'middle', 28), label(320, 174, 'kebun', 'middle'))
+
+
+def thin_rectangles():
+    base, left, wide = 305, 130, 50
+    height = lambda x: 120 + 100 * math.sin((x - 130) / 400 * 3.6 - 0.4)
+    bars = [(left + wide * i, base - height(left + wide * (i + .5))) for i in range(8)]
+    box = lambda x, y: ((x, base), (x, y), (x + wide, y), (x + wide, base))
+    x, y = bars[3]
+    save('luas-persegi-panjang', *(line(*box(*bar), width=1.5, fill=YELLOW, close=True) for bar in bars),
+         line((70, base), (600, base), stroke=GREY, width=2), curve(lambda v: base - height(v), 90, 570),
+         line(*box(x, y), stroke=RED, width=4, close=True), label(x + wide / 2, 210, '*f*{(}*x*{)}', 'middle', 18),
+         label(x + wide / 2, 333, '{Δ}*x*', 'middle', 22, RED), label(left, 333, '*a*', 'middle', 24), label(left + 8 * wide, 333, '*b*', 'middle', 24))
+
+
+def distance_area():
+    o = (110, 310)
+    p = plane(o, 130, 40)
+    end = p(3, 6)
+    save('luas-jarak', area(o, end, p(3, 0)), axes(o, o[0], 610, 30, 310), guide((o[0], end[1]), end), line(end, p(3, 0), width=2),
+         line(o, p(3.3, 6.6), width=4), dot(end), label(p(2.1, 0)[0], 262, 'jarak = {9} m', 'middle'),
+         label(98, end[1] + 8, '{6}', 'end', 22), label(end[0], 340, '{3}', 'middle', 22), label(384, 120, '*v*{ = 2}*t*', 'end', 22),
+         label(124, 40, '*v* (m/detik)', size=20), label(608, 340, '*t* (detik)', 'end', 20))
+
+
+def area_below():
+    o = (150, 140)
+    p = plane(o, 140, 80)
+    save('luas-bawah-sumbu', area(o, p(2, 0), p(0, -2)), axes(o, 80, 600, 24, 335), line(p(0, -2), p(3.1, 1.1), width=4),
+         label(p(.62, 0)[0], 196, 'luas = {2}', 'middle'), label(340, 270, 'integral = {−2}', fill=RED),
+         label(138, 308, '{−2}', 'end', 22), label(p(2, 0)[0] + 4, 168, '{2}', size=22), label(598, 166, '*x*', 'end', 22),
+         label(536, 62, '*y*{ = }*x*{ − 2}', 'end', 22))
+
+
 OUT.mkdir(parents=True, exist_ok=True)
-for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, ferris_wheel, sine_equation, labelled_triangle, home_to_school):
+for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, ferris_wheel, sine_equation, labelled_triangle, home_to_school,
+             taxi_fare, limit_hole, parking_fee, secant_tangent, absolute_value, peak_and_valley, garden, thin_rectangles,
+             distance_area, area_below):
     draw()

@@ -34,6 +34,8 @@ $$
 - Di $x = -1$ fungsi berubah dari naik ke turun, jadi ada **maksimum lokal** dengan nilai $f(-1) = 2$.
 - Di $x = 1$ fungsi berubah dari turun ke naik, jadi ada **minimum lokal** dengan nilai $f(1) = -2$.
 
+![Grafik x³ − 3x naik sampai maksimum lokal di (−1, 2), turun sampai minimum lokal di (1, −2), lalu naik lagi. Garis singgung di kedua titik itu mendatar.](/diagrams/puncak-lembah.svg)
+
 Kata "lokal" berarti dibandingkan dengan titik-titik di sekitarnya. Fungsi ini tetap bisa bernilai lebih besar dari $2$, misalnya $f(3) = 18$.
 
 **Hati-hati:** $f'(x) = 0$ belum tentu berarti puncak atau lembah. Pada $f(x) = x^3$, turunannya nol di $x = 0$, tetapi fungsi itu naik di kedua sisinya.
@@ -43,6 +45,8 @@ Kata "lokal" berarti dibandingkan dengan titik-titik di sekitarnya. Fungsi ini t
 Misalkan $x$ adalah panjang masing-masing dari dua sisi yang tegak lurus tembok. Pagar yang tersisa untuk sisi sejajar tembok adalah $40 - 2x$, sehingga luasnya
 
 $$L(x) = x(40 - 2x) = 40x - 2x^2, \quad 0 \le x \le 20$$
+
+![Kebun persegi panjang yang menempel pada tembok. Dua sisi tegak lurus tembok panjangnya x, dan sisi sejajar tembok panjangnya 40 − 2x.](/diagrams/kebun-tembok.svg)
 
 Cari titik kritisnya:
 

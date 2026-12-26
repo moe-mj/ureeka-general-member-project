@@ -24,6 +24,8 @@ Bagi daerah di bawah kurva menjadi banyak persegi panjang tipis dengan tinggi $f
 
 $$\int_a^b f(x) \, dx$$
 
+![Daerah di bawah kurva dari a sampai b dibagi menjadi persegi panjang tipis dengan tinggi f(x) dan lebar Δx.](/diagrams/luas-persegi-panjang.svg)
+
 Untuk grafik kecepatan, tinggi dikali lebar berarti kecepatan dikali waktu, yaitu jarak. Itulah sebabnya luas di bawah grafik kecepatan sama dengan jarak yang ditempuh, selama kereta tidak berbalik arah.
 
 ## Teorema dasar kalkulus
@@ -38,6 +40,8 @@ $$\int_0^3 2t \, dt = \Big[t^2\Big]_0^3 = 3^2 - 0^2 = 9 \text{ meter}$$
 
 Kita bisa memeriksanya dengan gambar. Daerah di bawah $v(t) = 2t$ dari $0$ sampai $3$ berbentuk segitiga dengan alas $3$ dan tinggi $6$. Luasnya $\frac{1}{2} \cdot 3 \cdot 6 = 9$.
 
+![Grafik v = 2t dari 0 sampai 3 detik. Daerah di bawahnya berbentuk segitiga dengan alas 3 dan tinggi 6, sehingga jaraknya 9 meter.](/diagrams/luas-jarak.svg)
+
 Untuk daerah yang melengkung, rumus segitiga tidak bisa dipakai, tetapi integral tetap bisa:
 
 $$\int_0^2 x^2 \, dx = \left[\frac{x^3}{3}\right]_0^2 = \frac{8}{3}$$
@@ -47,6 +51,8 @@ $$\int_0^2 x^2 \, dx = \left[\frac{x^3}{3}\right]_0^2 = \frac{8}{3}$$
 Jika kurva berada di bawah sumbu $x$, integralnya bernilai negatif:
 
 $$\int_0^2 (x - 2) \, dx = \left[\frac{x^2}{2} - 2x\right]_0^2 = 2 - 4 = -2$$
+
+![Garis y = x − 2 berada di bawah sumbu x dari 0 sampai 2. Luas daerahnya 2, sedangkan integralnya −2.](/diagrams/luas-bawah-sumbu.svg)
 
 Luas daerahnya sendiri tetap positif, yaitu $2$. Jadi, ketika soal menanyakan **luas**, periksa dulu apakah ada bagian kurva yang berada di bawah sumbu.
 
