@@ -1,0 +1,13 @@
+{
+  "id": "5db24e8e-56df-4264-8030-cb878582098e",
+  "title": "Trigonometri",
+  "description": "Mengukur tinggi, sudut, dan gerak berulang dengan sinus, kosinus, dan tangen.",
+  "lessons": [
+    {"id": "33b8283e-09d5-4f78-8b72-316234b0c2d3", "title": "Sudut dan radian", "file": "1-sudut-radian.md"},
+    {"id": "ddb3af1c-537b-465d-988f-5a822d0a0afc", "title": "Perbandingan trigonometri", "file": "2-perbandingan.md"},
+    {"id": "2c46f1d6-9177-446d-b17c-77e897b4569a", "title": "Lingkaran satuan", "file": "3-lingkaran-satuan.md"},
+    {"id": "a809dfec-0666-4d3d-9920-2d5fc27ae551", "title": "Grafik sinus dan kosinus", "file": "4-grafik.md"},
+    {"id": "8b4667f8-741d-46f1-b499-8f82a6919ac3", "title": "Identitas dan persamaan", "file": "5-identitas-persamaan.md"},
+    {"id": "83f80bca-37b5-4b90-a704-795c12b348ea", "title": "Aturan sinus dan aturan kosinus", "file": "6-aturan-sinus-kosinus.md"}
+  ]
+}

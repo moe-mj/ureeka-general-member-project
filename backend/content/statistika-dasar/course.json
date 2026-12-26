@@ -1,0 +1,13 @@
+{
+  "id": "5b863bfd-d52c-4c6f-9357-819524f9918f",
+  "title": "Statistika Dasar",
+  "description": "Membaca data, mengukur peluang, dan menarik kesimpulan tanpa terkecoh angka.",
+  "lessons": [
+    {"id": "55f37b76-afe1-47c8-8742-cf2f316f6d9b", "title": "Data dan sampel", "file": "1-data-sampel.md"},
+    {"id": "6e8f6370-4d49-489d-8f93-76debd02dae8", "title": "Rata-rata, median, dan modus", "file": "2-pemusatan.md"},
+    {"id": "bfb4a3f8-7919-4a03-aee5-17defe1e35fd", "title": "Penyebaran data", "file": "3-penyebaran.md"},
+    {"id": "86962707-0f20-4928-af8b-b5b8620c39a6", "title": "Kuartil dan pencilan", "file": "4-kuartil-pencilan.md"},
+    {"id": "1426fbeb-da62-4666-9503-c3a0e44675fc", "title": "Peluang", "file": "5-peluang.md"},
+    {"id": "6941b867-2f9f-4a85-8f8b-fca77c819244", "title": "Hubungan dua variabel", "file": "6-hubungan-variabel.md"}
+  ]
+}
