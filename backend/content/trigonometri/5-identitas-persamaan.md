@@ -30,6 +30,8 @@ $$\sin x = \frac{1}{2}$$
 
 Dari tabel, $x = 30^\circ$. Namun, sinus juga positif di kuadran II, sehingga $x = 180^\circ - 30^\circ = 150^\circ$ juga memenuhi. Ada dua jawaban: $30^\circ$ dan $150^\circ$.
 
+![Grafik y = sin x dari 0 sampai 360 derajat memotong garis y = 1/2 di dua titik, yaitu 30 derajat dan 150 derajat.](/diagrams/sinus-setengah.svg)
+
 Langkah umumnya:
 
 1. Ubah persamaan menjadi bentuk $\sin x = k$, $\cos x = k$, atau $\tan x = k$.

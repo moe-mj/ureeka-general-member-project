@@ -19,6 +19,8 @@ Grafik $y = \cos x$ berbentuk sama, tetapi dimulai dari puncak karena $\cos 0 = 
 
 $$\cos x = \sin\left(x + \frac{\pi}{2}\right)$$
 
+![Grafik sin x dan cos x dari 0 sampai 2π. Sinus dimulai dari 0, kosinus dimulai dari puncaknya di 1.](/diagrams/grafik-sinus-kosinus.svg)
+
 ## Mengubah bentuk gelombang
 
 Perhatikan bentuk umum berikut, dengan $b > 0$:
@@ -46,6 +48,8 @@ Tinggimu setelah $t$ detik adalah
 $$h(t) = 12 + 10 \sin\left(\frac{\pi t}{30}\right)$$
 
 Coba $t = 15$, yaitu seperempat putaran: $h(15) = 12 + 10 \sin\frac{\pi}{2} = 22$ meter. Itu memang titik tertinggi. Titik terendahnya $12 - 10 = 2$ meter.
+
+![Grafik tinggi di bianglala selama 60 detik: mulai 12 meter, puncak 22 meter pada detik ke-15, dan titik terendah 2 meter pada detik ke-45.](/diagrams/grafik-bianglala.svg)
 
 ## Mengapa radian?
 

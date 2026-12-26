@@ -1,8 +1,12 @@
 Dari sebuah persimpangan, dua jalan lurus membentuk sudut $60^\circ$. Rumahmu 5 km dari persimpangan di jalan pertama, dan sekolahmu 8 km di jalan kedua. Berapa jarak lurus dari rumah ke sekolah?
 
+![Dari persimpangan, rumah berjarak 5 km dan sekolah 8 km dengan sudut 60 derajat di antaranya. Jarak rumah ke sekolah belum diketahui.](/diagrams/rumah-sekolah.svg)
+
 Segitiganya tidak siku-siku, jadi teorema Pythagoras tidak bisa langsung dipakai. Untuk segitiga sembarang, ada dua aturan yang membantu.
 
 Kita pakai kesepakatan ini: sisi $a$ berada di hadapan sudut $A$, sisi $b$ di hadapan $B$, dan sisi $c$ di hadapan $C$.
+
+![Segitiga ABC. Sisi a berada di hadapan sudut A, sisi b di hadapan sudut B, dan sisi c di hadapan sudut C.](/diagrams/segitiga-abc.svg)
 
 ## Aturan kosinus
 

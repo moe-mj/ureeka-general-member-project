@@ -12,6 +12,8 @@ Ambil busur yang panjangnya sama dengan jari-jari. Sudut pusat yang menghadap bu
 
 $$\theta = \frac{s}{r}$$
 
+![Lingkaran berjari-jari r. Busur yang panjangnya sama dengan r menghadap sudut pusat sebesar 1 radian.](/diagrams/radian.svg)
+
 Keliling lingkaran adalah $2\pi r$, sehingga satu putaran penuh sama dengan $2\pi$ radian. Dari sini kita mendapat hubungan yang perlu diingat:
 
 $$180^\circ = \pi \text{ radian}$$

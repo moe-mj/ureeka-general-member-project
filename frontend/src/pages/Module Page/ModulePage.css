@@ -275,8 +275,11 @@
 }
 
 .prose img {
-  max-width: 100%;
+  display: block;
+  width: 100%;
+  max-width: 560px;
   height: auto;
+  margin-inline: auto;
 }
 
 .prose code {

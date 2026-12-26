@@ -8,6 +8,8 @@ Pada segitiga siku-siku, pilih salah satu sudut lancip dan sebut $\theta$. Nama 
 - **Sisi depan** berada di hadapan $\theta$.
 - **Sisi samping** menempel pada $\theta$ dan bukan sisi miring.
 
+![Segitiga siku-siku dengan sudut θ di kiri bawah. Sisi samping di bawah, sisi depan di kanan, dan sisi miring di atas.](/diagrams/segitiga-siku-siku.svg)
+
 ## Tiga perbandingan
 
 $$\sin\theta = \frac{\text{depan}}{\text{miring}}$$
@@ -42,6 +44,8 @@ Kembali ke pohon tadi. Jarak 20 meter adalah sisi samping, dan yang dicari adala
 $$\tan 35^\circ = \frac{t}{20}$$
 
 $$t = 20 \cdot \tan 35^\circ \approx 20 \cdot 0{,}700 = 14{,}0$$
+
+![Orang dengan tinggi mata 1,5 meter berdiri 20 meter dari pohon dan melihat puncaknya dengan sudut 35 derajat. Tinggi t diukur dari ketinggian mata.](/diagrams/tinggi-pohon.svg)
 
 Angka ini dihitung dari ketinggian mata. Jika matamu 1,5 meter di atas tanah, tinggi pohon itu sekitar $15{,}5$ meter.
 

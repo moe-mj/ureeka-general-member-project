@@ -6,6 +6,8 @@ Gambar lingkaran berjari-jari 1 dengan pusat di titik $(0, 0)$. Ini disebut **li
 
 $$(x, y) = (\cos\theta, \sin\theta)$$
 
+![Lingkaran satuan dengan sudut θ dari titik (1, 0). Titik akhirnya berkoordinat (cos θ, sin θ).](/diagrams/lingkaran-satuan.svg)
+
 Jadi, kosinus adalah koordinat $x$ dan sinus adalah koordinat $y$. Untuk sudut lancip, hasilnya sama dengan definisi segitiga, karena sisi miringnya adalah jari-jari yang panjangnya 1.
 
 Tangen tetap perbandingan keduanya:
@@ -47,7 +49,11 @@ $$
 - Kuadran III: sudut acuannya $\theta - 180^\circ$
 - Kuadran IV: sudut acuannya $360^\circ - \theta$
 
-Sekarang kita bisa menjawab pertanyaan di awal. Sudut $150^\circ$ ada di kuadran II dengan sudut acuan $30^\circ$. Di sana sinus positif dan kosinus negatif:
+Sekarang kita bisa menjawab pertanyaan di awal. Sudut $150^\circ$ ada di kuadran II dengan sudut acuan $30^\circ$. Di sana sinus positif dan kosinus negatif.
+
+![Sudut 150 derajat pada lingkaran satuan. Sudut acuannya 30 derajat terhadap sumbu x negatif, dan titiknya (−√3/2, 1/2).](/diagrams/sudut-acuan.svg)
+
+Jadi:
 
 $$\sin 150^\circ = \sin 30^\circ = \frac{1}{2}$$
 
