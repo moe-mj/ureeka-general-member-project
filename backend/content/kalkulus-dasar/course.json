@@ -1,0 +1,13 @@
+{
+  "id": "kalkulus-dasar",
+  "title": "Kalkulus Dasar",
+  "description": "Dari fungsi dan limit sampai turunan dan integral, dalam enam pelajaran singkat.",
+  "lessons": [
+    { "id": "kalkulus-dasar-1", "title": "Fungsi", "file": "1-fungsi.md" },
+    { "id": "kalkulus-dasar-2", "title": "Limit", "file": "2-limit.md" },
+    { "id": "kalkulus-dasar-3", "title": "Dari kemiringan ke turunan", "file": "3-turunan.md" },
+    { "id": "kalkulus-dasar-4", "title": "Aturan turunan", "file": "4-aturan-turunan.md" },
+    { "id": "kalkulus-dasar-5", "title": "Nilai maksimum dan minimum", "file": "5-maksimum-minimum.md" },
+    { "id": "kalkulus-dasar-6", "title": "Integral", "file": "6-integral.md" }
+  ]
+}
