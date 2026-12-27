@@ -41,6 +41,8 @@ Kalikan setiap suku di kurung pertama dengan setiap suku di kurung kedua:
 
 $$(x + 3)(x + 2) = x^2 + 2x + 3x + 6 = x^2 + 5x + 6$$
 
+![Persegi panjang dengan sisi x + 3 dan x + 2 dibagi menjadi empat bagian dengan luas x², 3x, 2x, dan 6.](/diagrams/luas-dua-kurung.svg)
+
 Dengan cara yang sama, kita mendapat dua pola yang sering dipakai:
 
 $$(a + b)^2 = a^2 + 2ab + b^2$$
@@ -48,6 +50,8 @@ $$(a + b)^2 = a^2 + 2ab + b^2$$
 $$(a - b)(a + b) = a^2 - b^2$$
 
 Perhatikan bahwa $(a + b)^2$ umumnya tidak sama dengan $a^2 + b^2$. Coba dengan $a = 1$ dan $b = 2$: hasilnya $9$, bukan $5$.
+
+![Persegi dengan sisi a + b terdiri dari a², b², dan dua persegi panjang yang luasnya masing-masing ab.](/diagrams/kuadrat-jumlah.svg)
 
 ## Coba sendiri
 

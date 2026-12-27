@@ -57,6 +57,12 @@ Setiap persamaan linear dengan dua variabel adalah sebuah garis. Penyelesaian si
 - Garis **sejajar** dan berbeda: tidak ada penyelesaian.
 - Garis **berimpit**: penyelesaiannya tak hingga banyak.
 
+![Tiga pasang garis: berpotongan di satu titik, sejajar tanpa titik potong, dan berimpit.](/diagrams/letak-dua-garis.svg)
+
+Untuk soal kantin tadi, kedua garisnya berpotongan di titik $(12, 5)$:
+
+![Garis 2n + t = 29 dan garis n + 3t = 27 berpotongan di titik (12, 5), yaitu nasi goreng Rp12.000 dan es teh Rp5.000.](/diagrams/harga-kantin.svg)
+
 ## Coba sendiri
 
 1. Selesaikan $x + y = 10$ dan $x - y = 4$.

@@ -451,9 +451,126 @@ def correlation_patterns():
                             + label(c, 272, name, 'middle', 22) + label(c, 306, '*r* ' + value, 'middle', 22) for c, name, value, f, noise in panels))
 
 
+def box(x, y, wide, high, fill='#fff', width=3):
+    return line((x, y), (x + wide, y), (x + wide, y + high), (x, y + high), fill=fill, width=width, close=True)
+
+
+def two_brackets():
+    x, y, side, three, two = 170, 70, 170, 102, 68
+    save('luas-dua-kurung', box(x, y, side, side, YELLOW), box(x + side, y, three, side), box(x, y + side, side, two), box(x + side, y + side, three, two),
+         label(x + side / 2, y + 95, '*x*{²}', 'middle', 30), label(x + side + three / 2, y + 95, '{3}*x*', 'middle', 28),
+         label(x + side / 2, y + side + 43, '{2}*x*', 'middle', 28), label(x + side + three / 2, y + side + 43, '{6}', 'middle', 28),
+         label(x + side / 2, 54, '*x*', 'middle', 26), label(x + side + three / 2, 54, '{3}', 'middle', 26),
+         label(152, y + 93, '*x*', 'end', 26), label(152, y + side + 42, '{2}', 'end', 26))
+
+
+def square_of_sum():
+    x, y, a, b = 185, 66, 170, 90
+    save('kuadrat-jumlah', box(x, y, a, a, YELLOW), box(x + a, y, b, a), box(x, y + a, a, b), box(x + a, y + a, b, b, YELLOW),
+         label(x + a / 2, y + 95, '*a*{²}', 'middle', 30), label(x + a + b / 2, y + 95, '*ab*', 'middle', 28, RED),
+         label(x + a / 2, y + a + 54, '*ab*', 'middle', 28, RED), label(x + a + b / 2, y + a + 54, '*b*{²}', 'middle', 28),
+         label(x + a / 2, 50, '*a*', 'middle', 26), label(x + a + b / 2, 50, '*b*', 'middle', 26),
+         label(167, y + 93, '*a*', 'end', 26), label(167, y + a + 53, '*b*', 'end', 26))
+
+
+def scales():
+    pan = lambda c: line((c, 92), (c - 95, 220), width=2) + line((c, 92), (c + 95, 220), width=2) + line((c - 110, 220), (c + 110, 220), width=6)
+    save('timbangan', line((320, 92), (320, 310), width=6), line((240, 312), (400, 312), width=6), line((160, 92), (480, 92), width=6),
+         circle((320, 92), 9, fill=INK), pan(160), pan(480),
+         box(88, 169, 66, 48), box(160, 169, 78, 48, YELLOW), box(430, 169, 100, 48),
+         label(121, 201, '{150}', 'middle', 24), label(199, 201, '{25}*x*', 'middle', 24), label(480, 201, '{400}', 'middle', 24),
+         label(160, 260, 'ruas kiri', 'middle', 22), label(480, 260, 'ruas kanan', 'middle', 22))
+
+
+def canteen_lines():
+    o = (90, 285)
+    p = plane(o, 26, 21)
+    meet = p(12, 5)
+    save('harga-kantin', axes(o, o[0], 615, 30, 285), guide((o[0], meet[1]), meet, (meet[0], o[1])),
+         line(p(8.8, 11.4), p(14.5, 0), width=4), line(p(0, 9), p(19.5, 2.5), stroke=RED, width=4), circle(meet, 8, fill=INK, stroke='#fff', width=2),
+         label(p(9.5, 10)[0] + 14, 82, '{2}*n*{ + }*t*{ = 29}', size=22), label(p(16, 0)[0], 190, '*n*{ + 3}*t*{ = 27}', size=22, fill=RED),
+         label(meet[0] + 12, meet[1] - 14, '{(12, 5)}', size=22),
+         label(meet[0], 314, '{12}', 'middle', 22), label(78, meet[1] + 8, '{5}', 'end', 22), label(78, p(0, 9)[1] + 8, '{9}', 'end', 22),
+         label(104, 44, 'es teh, *t* (ribu rupiah)', size=20), label(612, 347, 'nasi goreng, *n* (ribu rupiah)', 'end', 20))
+
+
+def line_pairs():
+    shapes = []
+    for c, name, count in ((110, 'berpotongan', 'satu penyelesaian'), (320, 'sejajar', 'tidak ada'), (530, 'berimpit', 'tak hingga banyak')):
+        shapes += [line((c - 84, 50), (c - 84, 230), (c + 84, 230), stroke=GREY, width=2),
+                   label(c, 272, name, 'middle', 22), label(c, 304, count, 'middle', 20)]
+    save('letak-dua-garis', *shapes, line((40, 200), (184, 80), width=4), line((40, 90), (184, 190), stroke=RED, width=4),
+         circle((112, 140), 7, fill=INK, stroke='#fff', width=2),
+         line((250, 170), (370, 70), width=4), line((270, 210), (390, 110), stroke=RED, width=4),
+         line((460, 200), (604, 80), width=11), line((460, 200), (604, 80), stroke=RED, width=4))
+
+
+def difference_of_squares():
+    x, y, side, cut = 70, 80, 180, 60
+    rest, left = side - cut, 368
+    save('selisih-kuadrat', area((x, y), (x + side, y), (x + side, y + rest), (x, y + rest)), box(x, y + rest, rest, cut, '#fff'),
+         line((x, y), (x + side, y), (x + side, y + rest), (x + rest, y + rest), (x + rest, y + side), (x, y + side), close=True),
+         line((x + side, y + rest), (x + side, y + side), (x + rest, y + side), stroke=GREY, width=2, dash='2 7'),
+         label(x + side / 2, 64, '*x*', 'middle', 26), label(54, y + 97, '*x*', 'end', 26),
+         label(x + rest + cut / 2, y + side + 28, '{3}', 'middle', 24), label(x + side + 12, y + rest + 38, '{3}', size=24),
+         label(x + side / 2, 330, '*x*{² − 9}', 'middle', 28), arrow((282, 160), (330, 160)),
+         box(left, y + 20, side, rest, YELLOW), box(left + side, y + 20, cut, rest),
+         label(left + side / 2, 84, '*x*', 'middle', 26), label(left + side + cut / 2, 84, '{3}', 'middle', 24),
+         label(left + (side + cut) / 2, 252, 'tinggi *x*{ − 3}', 'middle', 22), label(left + (side + cut) / 2, 330, '{(}*x*{ − 3)(}*x*{ + 3)}', 'middle', 28))
+
+
+def park():
+    x, y, unit = 180, 90, 37
+    save('taman', box(x, y, 5 * unit, 5 * unit, YELLOW), box(x + 5 * unit, y, 3 * unit, 5 * unit, YELLOW),
+         label(x + 2.5 * unit, 74, '*x*', 'middle', 28), label(x + 6.5 * unit, 74, '{3}', 'middle', 26),
+         label(162, y + 2.5 * unit + 8, '*x*', 'end', 28), label(x + 4 * unit, 316, 'luas seluruhnya {40} m²', 'middle'))
+
+
+def discriminant():
+    shapes = []
+    for c, sign, count, lift in ((110, '>', 'dua jawaban', -60), (320, '=', 'satu jawaban', 0), (530, '<', 'tidak ada', 40)):
+        bottom = 170 - lift
+        shapes += [line((c - 88, 170), (c + 88, 170), stroke=GREY, width=2),
+                   curve(lambda x: bottom - .032 * (x - c) ** 2, c - math.sqrt((bottom - 40) / .032), c + math.sqrt((bottom - 40) / .032)),
+                   label(c, 280, f'*D*{{ {sign} 0}}', 'middle', 24), label(c, 314, count, 'middle', 20)]
+        if lift <= 0:
+            reach = math.sqrt(-lift / .032)
+            shapes += [dot((c + side, 170)) for side in ({-reach, reach} if lift else {0})]
+    save('diskriminan', *shapes)
+
+
+def flipped_order():
+    x = lambda value: 320 + 48 * value
+    row = lambda y, values, text: (line((x(-6), y), (x(6), y), stroke=GREY, width=2) + line((x(0), y - 7), (x(0), y + 7), stroke=GREY, width=2)
+                                   + label(x(0), y + 34, '{0}', 'middle', 22) + ''.join(dot((x(v), y)) + label(x(v), y + 34, f'{{{v}}}'.replace('-', '−'), 'middle', 22) for v in values)
+                                   + label(320, y - 34, text, 'middle', 26))
+    save('tanda-berbalik', row(90, (2, 5), '{2 < 5}'), label(320, 182, 'dikali {−1}', 'middle', 22, RED), row(286, (-2, -5), '{−2 > −5}'))
+
+
+def interval():
+    x, y = lambda value: 320 + 62 * value, 175
+    save('dua-batas', line((x(-4.5), y), (x(4.5), y), stroke=GREY, width=2),
+         *(line((x(v), y - 7), (x(v), y + 7), stroke=GREY, width=2) + label(x(v), y + 42, f'{{{v}}}'.replace('-', '−'), 'middle', 22) for v in range(-4, 5)),
+         line((x(-2), y), (x(3), y), stroke=RED, width=7), circle((x(-2), y), 10, fill=RED, stroke=RED), circle((x(3), y), 10, fill='#fff', stroke=RED, width=4),
+         label(x(.5), 84, '{−2 ≤ }*x*{ < 3}', 'middle', 28), label(x(-2), 134, 'termasuk', 'middle', 20), label(x(3), 134, 'tidak termasuk', 'middle', 20))
+
+
+def quadratic_sign():
+    o = (300, 170)
+    p = plane(o, 62, 20)
+    f = lambda v: v * v - v - 6
+    inside = [p(-2 + 5 * i / 60, f(-2 + 5 * i / 60)) for i in range(61)]
+    save('tanda-kuadrat', area(*inside), axes(o, 60, 600, 24, 330), curve(lambda x: p(0, f((x - 300) / 62))[1], p(-3.2, 0)[0], p(4.2, 0)[0]),
+         line(p(-2, 0), p(3, 0), stroke=RED, width=6), hole(p(-2, 0)), hole(p(3, 0)),
+         label(p(-2, 0)[0] - 12, 200, '{−2}', 'end', 22), label(p(3, 0)[0] + 14, 200, '{3}', size=22),
+         label(p(-3, 0)[0] - 26, 130, 'positif', 'end', 20), label(p(4, 0)[0] + 20, 130, 'positif', size=20), label(p(1, 0)[0] + 10, 236, 'negatif', 'middle', 22, RED),
+         label(420, 316, '*y*{ = }*x*{² − }*x*{ − 6}', size=22), label(598, 160, '*x*', 'end', 22))
+
+
 OUT.mkdir(parents=True, exist_ok=True)
 for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, ferris_wheel, sine_equation, labelled_triangle, home_to_school,
              taxi_fare, limit_hole, parking_fee, secant_tangent, absolute_value, peak_and_valley, garden, thin_rectangles,
              distance_area, area_below, biased_and_random, travel_bars, balance, extreme_value, waiting_times, quartiles, box_plot,
-             dice_events, marble_tree, scatter_line, correlation_patterns):
+             dice_events, marble_tree, scatter_line, correlation_patterns, two_brackets, square_of_sum, scales,
+             canteen_lines, line_pairs, difference_of_squares, park, discriminant, flipped_order, interval, quadratic_sign):
     draw()

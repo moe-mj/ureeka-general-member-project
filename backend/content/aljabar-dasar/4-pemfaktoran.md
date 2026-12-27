@@ -31,6 +31,8 @@ Pola $(a - b)(a + b) = a^2 - b^2$ bisa dibaca terbalik:
 
 $$x^2 - 9 = (x - 3)(x + 3)$$
 
+![Persegi bersisi x dipotong persegi kecil bersisi 3 di sudutnya. Sisanya bisa disusun menjadi persegi panjang dengan sisi x + 3 dan x − 3.](/diagrams/selisih-kuadrat.svg)
+
 Pola ini hanya berlaku untuk **selisih**. Bentuk $x^2 + 9$ tidak bisa difaktorkan dengan bilangan real.
 
 ## Jika koefisien $x^2$ bukan satu

@@ -4,6 +4,8 @@ Jika lebarnya $x$ meter, panjangnya $x + 3$ meter:
 
 $$x(x + 3) = 40$$
 
+![Taman persegi panjang dengan lebar x dan panjang x + 3. Luas seluruhnya 40 meter persegi.](/diagrams/taman.svg)
+
 Setelah kurungnya dibuka dan semua suku dikumpulkan di satu ruas, kita mendapat
 
 $$x^2 + 3x - 40 = 0$$
@@ -53,6 +55,8 @@ Bagian di dalam akar disebut **diskriminan**, $D = b^2 - 4ac$:
 - $D > 0$: ada dua jawaban real yang berbeda.
 - $D = 0$: ada satu jawaban real.
 - $D < 0$: tidak ada jawaban real, karena akar bilangan negatif bukan bilangan real.
+
+![Tiga parabola. Untuk D > 0 kurvanya memotong sumbu x di dua titik, untuk D = 0 menyinggung di satu titik, dan untuk D < 0 tidak menyentuh sumbu x.](/diagrams/diskriminan.svg)
 
 Contohnya, $x^2 + 2x + 5 = 0$ memiliki $D = 4 - 20 = -16$, jadi tidak ada jawaban real.
 

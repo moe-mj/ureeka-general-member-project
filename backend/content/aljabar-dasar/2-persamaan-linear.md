@@ -13,6 +13,8 @@ Bayangkan timbangan yang seimbang. Supaya tetap seimbang, apa pun yang dilakukan
 - menambah atau mengurangi kedua ruas dengan bilangan yang sama
 - mengalikan atau membagi kedua ruas dengan bilangan yang sama, asalkan bukan nol
 
+![Timbangan seimbang dengan 150 dan 25x di ruas kiri serta 400 di ruas kanan.](/diagrams/timbangan.svg)
+
 Untuk soal tabungan, kurangi kedua ruas dengan $150$, lalu bagi dengan $25$:
 
 $$25x = 250$$

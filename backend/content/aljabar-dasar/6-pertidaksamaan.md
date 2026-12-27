@@ -20,6 +20,8 @@ Jawaban pertidaksamaan biasanya bukan satu bilangan, melainkan sekumpulan bilang
 
 Kita tahu $2 < 5$. Jika kedua ruas dikali $-1$, hasilnya $-2$ dan $-5$, dan sekarang $-2 > -5$. Urutannya terbalik.
 
+![Dua garis bilangan. Pada garis pertama 2 berada di kiri 5. Setelah dikali −1, −2 berada di kanan −5.](/diagrams/tanda-berbalik.svg)
+
 Karena itu, **balik tandanya setiap kali kamu mengalikan atau membagi kedua ruas dengan bilangan negatif**:
 
 $$-3x + 5 > 14$$
@@ -42,6 +44,8 @@ $$-2 \le x < 3$$
 
 Artinya $x$ boleh sama dengan $-2$, tetapi tidak boleh sama dengan $3$.
 
+![Garis bilangan dari −2 sampai 3. Titik di −2 terisi karena termasuk, titik di 3 kosong karena tidak termasuk.](/diagrams/dua-batas.svg)
+
 ## Pertidaksamaan kuadrat
 
 Untuk $x^2 - x - 6 < 0$, faktorkan dulu:
@@ -59,6 +63,8 @@ $$
 $$
 
 Kita mencari hasil yang negatif, jadi penyelesaiannya $-2 < x < 3$.
+
+![Parabola y = x² − x − 6 berada di bawah sumbu x di antara −2 dan 3, dan di atas sumbu x di luar selang itu.](/diagrams/tanda-kuadrat.svg)
 
 Cara memeriksa tanda pada setiap selang ini akan dipakai lagi di kalkulus untuk mengetahui kapan sebuah fungsi naik atau turun.
 
