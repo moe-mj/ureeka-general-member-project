@@ -1,0 +1,13 @@
+{
+  "id": "52019e11-dac1-48b4-bf24-6d61f4723326",
+  "title": "Eksponen dan Logaritma",
+  "description": "Pangkat, akar, bunga majemuk, dan logaritma, untuk memahami hal yang tumbuh berlipat ganda.",
+  "lessons": [
+    {"id": "17628641-497c-4244-b55d-612005f15145", "title": "Pangkat", "file": "1-pangkat.md"},
+    {"id": "27d78585-c9ff-4364-b146-6fd78f235b08", "title": "Akar dan pangkat pecahan", "file": "2-akar.md"},
+    {"id": "5e0aec5c-32ee-436d-a645-c7df8e87147c", "title": "Pertumbuhan dan peluruhan", "file": "3-pertumbuhan.md"},
+    {"id": "68bfde5b-719b-4aa6-b0dc-2dc62b3c1993", "title": "Logaritma", "file": "4-logaritma.md"},
+    {"id": "4363f98f-15e5-42fd-92a4-0b5cc16f2c73", "title": "Persamaan eksponen dan logaritma", "file": "5-persamaan.md"},
+    {"id": "a65df217-47cf-44b6-ad13-1db04740576f", "title": "Skala logaritma", "file": "6-skala.md"}
+  ]
+}

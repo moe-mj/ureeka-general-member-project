@@ -703,6 +703,110 @@ def cones_fill_cylinder():
          label(200, 296, 'tiga kerucut', 'middle', 24), label(530, 296, 'satu tabung', 'middle', 24))
 
 
+def paper_stacks():
+    base, shapes = 290, []
+    for i in range(5):
+        x, sheets = 60 + 112 * i, 2 ** i
+        shapes += [box(x, base - 13 * (j + 1), 72, 13, YELLOW, 2) for j in range(sheets)]
+        shapes += [label(x + 36, base - 13 * sheets - 14, f'{{{sheets}}}', 'middle', 24), label(x + 36, 320, f'{{{i}}}', 'middle', 22)]
+    save('lipat-kertas', *shapes, label(320, 348, 'banyak lipatan', 'middle', 20), label(60, 60, 'banyak lapis', size=20))
+
+
+def falling_powers():
+    shapes = []
+    for i, (power, value) in enumerate((('3', '8'), ('2', '4'), ('1', '2'), ('0', '1'), ('−1', '1/2'), ('−2', '1/4'))):
+        x = 65 + 102 * i
+        shapes += [box(x - 38, 92, 76, 110, YELLOW if power == '0' else '#fff', 2), label(x - 6, 132, '{2}', 'middle', 28), label(x + 2, 118, f'{{{power}}}', size=17),
+                   label(x, 184, f'{{{value}}}', 'middle', 28)]
+        if i < 5:
+            shapes += [arrow((x + 14, 226), (x + 88, 226)), label(x + 51, 258, '{: 2}', 'middle', 22, RED)]
+    save('pangkat-turun', *shapes)
+
+
+def square_of_fifty():
+    c, h = (320, 180), 142
+    top, right, bottom, left = (320, 180 - h), (320 + h, 180), (320, 180 + h), (320 - h, 180)
+    save('persegi-lima-puluh', line(top, right, bottom, left, fill=YELLOW, close=True, width=4), line(top, bottom, width=2), line(left, right, width=2),
+         line((320, 162), (338, 162), (338, 180), width=2), label(306, 112, '{5}', 'end', 24), label(252, 172, '{5}', 'middle', 24),
+         label(364, 146, '{12,5}', 'middle', 22), label(408, 98, '{5√2}', size=28, fill=RED), line((449, 76.5), (466, 76.5), stroke=RED, width=1.6), label(470, 290, 'luas {50}', size=24))
+
+
+def compound_interest():
+    o = (90, 300)
+    p = plane(o, 16, 43)
+    save('bunga-majemuk', axes(o, o[0], 600, 34, 300), *(guide(p(0, v), p(30, v)) for v in (2, 4)),
+         line(p(0, 1), p(30, 2.8), width=4), curve(lambda x: p(0, 1.06 ** ((x - 90) / 16))[1], 90, 570, stroke=RED), dot(p(30, 1.06 ** 30)), circle(p(30, 2.8), 7, fill=INK, stroke='#fff', width=2),
+         *(label(76, p(0, v)[1] + 8, f'{{{v}}}', 'end', 22) for v in (0, 1, 2, 4)), *(label(p(v, 0)[0], 328, f'{{{v}}}', 'middle', 22) for v in (10, 20, 30)),
+         label(556, 58, '{5,74}', 'end', 22, RED), label(586, p(0, 2.8)[1] + 8, '{2,8}', size=22),
+         label(430, 108, 'bunga majemuk', 'end', 22, RED), label(480, 240, 'bunga tunggal', 'middle', 22),
+         label(104, 44, 'tabungan (juta rupiah)', size=20), label(608, 352, 'tahun', 'end', 20))
+
+
+def half_life():
+    o = (90, 300)
+    p = plane(o, 19, .6)
+    points = [(6 * i, 400 / 2 ** i) for i in range(5)]
+    save('waktu-paruh', axes(o, o[0], 600, 34, 300), *(guide((o[0], p(*q)[1]), p(*q), (p(*q)[0], o[1])) for q in points[1:4]),
+         curve(lambda x: 300 - 240 * .5 ** ((x - 90) / 114), 90, 580), *(dot(p(*q)) for q in points),
+         *(label(76, p(0, v)[1] + 8, f'{{{v}}}', 'end', 22) for v in (100, 200, 400)), *(label(p(v, 0)[0], 328, f'{{{v}}}', 'middle', 22) for v in (6, 12, 18, 24)),
+         label(p(18, 0)[0] + 10, 254, '{50}', size=22), label(p(24, 0)[0] + 6, 268, '{25}', 'middle', 22),
+         label(118, 44, 'sisa (mg)', size=20), label(608, 352, 'waktu (jam)', 'end', 20))
+
+
+def log_round_trip():
+    left, right = (150, 180), (490, 180)
+    save('bolak-balik-log', circle(left, 46, fill='#fff'), circle(right, 46, fill=YELLOW), label(150, 193, '{3}', 'middle', 38), label(490, 193, '{8}', 'middle', 38),
+         arrow((214, 156), (424, 156), stroke=INK), arrow((426, 206), (216, 206)),
+         label(320, 98, 'pangkatkan {2}', 'middle', 22), label(320, 134, '{2³ = 8}', 'middle', 26),
+         label(320, 248, '{log   8 = 3}', 'middle', 26, RED), label(299, 256, '{2}', 'middle', 17, RED), label(320, 286, 'cari pangkatnya', 'middle', 22, RED))
+
+
+def mirrored_curves():
+    o = (250, 225)
+    p = plane(o, 37, 37)
+    save('cermin-logaritma', axes(o, 80, 580, 22, 345), line(p(-3, -3), p(5.3, 5.3), stroke=GREY, dash='10 8', width=2),
+         line(*(p(x / 20, 2 ** (x / 20)) for x in range(-88, 48)), width=4), line(*(p(2 ** (y / 20), y / 20) for y in range(-62, 63)), stroke=RED, width=4),
+         line(p(2, 4), p(4, 2), stroke=GREY, width=2, dash='2 7'),
+         *(circle(p(*q), 7, fill=INK, stroke='#fff', width=2) for q in ((0, 1), (2, 4))), dot(p(1, 0)), dot(p(4, 2)),
+         label(p(2, 4)[0] - 14, 72, '{(2, 4)}', 'end', 22), label(p(4, 2)[0] + 12, 172, '{(4, 2)}', size=22, fill=RED),
+         label(238, 180, '{1}', 'end', 22), label(p(1, 0)[0] + 6, 254, '{1}', size=22),
+         label(196, 122, '*y*{ = 2}', 'end', 24), label(198, 110, '*x*', size=17),
+         label(490, 190, '*y*{ = log   }*x*', size=24, fill=RED), label(577, 197, '{2}', 'middle', 16, RED), label(p(5.3, 0)[0] + 6, 42, '*y*{ = }*x*', size=20))
+
+
+def doubling_time():
+    o = (90, 300)
+    p = plane(o, 30, 96)
+    when = math.log(2) / math.log(1.06)
+    save('dua-kali-lipat', axes(o, o[0], 600, 30, 300), line((o[0], p(0, 2)[1]), (590, p(0, 2)[1]), stroke=RED), guide(p(when, 2), p(when, 0)),
+         curve(lambda x: 300 - 96 * 1.06 ** ((x - 90) / 30), 90, 555), dot(p(when, 2)),
+         label(76, p(0, 1)[1] + 8, '{1}', 'end', 22), label(76, p(0, 2)[1] + 8, '{2}', 'end', 22), label(p(when, 0)[0], 330, '{11,9}', 'middle', 22),
+         label(p(5, 0)[0], 330, '{5}', 'middle', 22), label(110, 94, '*y*{ = 2}', size=22, fill=RED),
+         label(p(6, 0)[0], 208, '*y*{ = 1,06}', size=22), label(p(6, 0)[0] + 88, 196, '*x*', size=16),
+         label(104, 40, 'kelipatan tabungan', size=20), label(608, 330, 'tahun', 'end', 20))
+
+
+def two_scales():
+    left, wide = 80, 480
+    save('dua-skala', line((left, 110), (580, 110), stroke=GREY, width=2), line((left, 250), (580, 250), stroke=GREY, width=2),
+         *(dot((left + wide * v / 1000, 110)) for v in (1000, 100, 10, 1)), *(dot((left + wide * i / 3, 250)) for i in range(4)),
+         label(left + 2, 146, '{1, 10}', 'middle', 22), label(left + wide / 10 + 8, 146, '{100}', 'middle', 22), label(left + wide, 146, '{1000}', 'middle', 22),
+         *(label(left + wide * i / 3, 288, f'{{{10 ** i}}}', 'middle', 22) for i in range(4)),
+         *(label(left + wide * (i + .5) / 3, 234, '{× 10}', 'middle', 22, RED) for i in range(3)),
+         label(320, 72, 'garis bilangan biasa', 'middle', 22), label(320, 196, 'skala logaritma', 'middle', 22))
+
+
+def straightened_growth():
+    base, high = 280, 210
+    shapes = []
+    for x0, name, ticks, rise in ((80, 'sumbu biasa', ((0, '0'), (.5, '500'), (1, '1000')), lambda t: 1000 ** (t - 1)),
+                                  (400, 'sumbu logaritma', ((0, '1'), (1 / 3, '10'), (2 / 3, '100'), (1, '1000')), lambda t: t)):
+        shapes += [axes((x0, base), x0, x0 + 215, 50, base), *(guide((x0, base - high * v), (x0 + 210, base - high * v)) for v, _ in ticks[1:]),
+                   *(label(x0 - 10, base - high * v + 7, f'{{{text}}}', 'end', 20) for v, text in ticks),
+                   curve(lambda x: base - high * rise((x - x0) / 200), x0, x0 + 200, stroke=RED), label(x0 + 105, 322, name, 'middle', 22)]
+    save('grafik-skala-log', *shapes)
+
+
 OUT.mkdir(parents=True, exist_ok=True)
 for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, ferris_wheel, sine_equation, labelled_triangle, home_to_school,
              taxi_fare, limit_hole, parking_fee, secant_tangent, absolute_value, peak_and_valley, garden, thin_rectangles,
@@ -710,5 +814,7 @@ for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, 
              dice_events, marble_tree, scatter_line, correlation_patterns, two_brackets, square_of_sum, scales,
              canteen_lines, line_pairs, difference_of_squares, park, discriminant, flipped_order, interval, quadratic_sign,
              crossing_lines, parallel_rails, angle_sum, base_and_height, ladder, two_squares, shadows, nested_triangles, scaled_area,
-             sliced_circle, inscribed_angle, cylinder_net, cones_fill_cylinder):
+             sliced_circle, inscribed_angle, cylinder_net, cones_fill_cylinder,
+             paper_stacks, falling_powers, square_of_fifty, compound_interest, half_life, log_round_trip, mirrored_curves, doubling_time,
+             two_scales, straightened_growth):
     draw()
