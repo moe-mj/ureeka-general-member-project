@@ -567,10 +567,148 @@ def quadratic_sign():
          label(420, 316, '*y*{ = }*x*{² − }*x*{ − 6}', size=22), label(598, 160, '*x*', 'end', 22))
 
 
+def ellipse(center, across, high, fill='#fff', width=3):
+    return f'<ellipse cx="{center[0]:.1f}" cy="{center[1]:.1f}" rx="{across}" ry="{high}" fill="{fill}" stroke="{INK}" stroke-width="{width}"/>'
+
+
+def direction(start, end):
+    return math.degrees(math.atan2(start[1] - end[1], end[0] - start[0])) % 360
+
+
+def crossing_lines():
+    c = (320, 180)
+    save('sudut-berpotongan', arc(c, 62, 0, 65, wedge=YELLOW), arc(c, 62, 180, 245, wedge=YELLOW),
+         line((90, 180), (550, 180), width=4), line(at(c, 160, 65), at(c, 160, 245), width=4),
+         label(388, 142, '{65°}', size=24), label(252, 236, '{65°}', 'end', 24),
+         label(288, 126, '{115°}', 'end', 24, RED), label(352, 252, '{115°}', size=24, fill=RED))
+
+
+def parallel_rails():
+    top, bottom = (355, 115), (355 - 140 / math.tan(math.radians(65)), 255)
+    save('rel-sejajar', *(arc(c, 46, a, a + 65, wedge=YELLOW) for c, a in ((top, 0), (top, 180), (bottom, 0))),
+         line((80, 115), (560, 115), width=4), line((80, 255), (560, 255), width=4),
+         line(at(top, 95, 65), at(bottom, 95, 245), stroke=RED, width=4),
+         label(410, 98, '*A*{ = 65°}', size=22), label(298, 146, '*B*{ = 65°}', 'end', 22), label(372, 146, '*D*{ = 115°}', size=22),
+         label(346, 238, '*C*{ = 65°}', size=22), label(90, 98, 'rel', size=20), label(90, 238, 'rel', size=20),
+         label(at(top, 95, 65)[0] + 14, 40, 'jalan', size=20, fill=RED))
+
+
+def angle_sum():
+    a, b, c = (130, 290), (510, 290), (270, 90)
+    left, right = direction(a, c), 180 - direction(b, c)
+    save('jumlah-sudut-segitiga', arc(a, 58, 0, left, wedge=YELLOW), arc(c, 58, 180, 180 + left, wedge=YELLOW),
+         arc(b, 70, 180 - right, 180), arc(c, 70, 360 - right, 360), line((60, 90), (580, 90), stroke=GREY, dash='10 8'), line(a, b, c, close=True, width=4),
+         label(210, 272, '*α*', 'middle', 26), label(200, 128, '*α*', 'middle', 26), label(424, 276, '*β*', 'middle', 26, RED),
+         label(356, 124, '*β*', 'middle', 26, RED), label(277, 150, '*γ*', 'middle', 26), label(578, 76, 'sejajar alas', 'end', 20))
+
+
+def base_and_height():
+    a, b, top, foot = (130, 280), (510, 280), (250, 80), (250, 280)
+    save('alas-tinggi', line(a, b, top, fill=YELLOW, close=True, width=4), line(a, b, (510, 80), (130, 80), stroke=GREY, width=2, close=True),
+         line(top, foot, stroke=RED, dash='10 8', width=4), line((250, 258), (272, 258), (272, 280), width=2), line(a, b, top, close=True, width=4),
+         label(264, 200, 'tinggi', size=22, fill=RED), label(320, 316, 'alas', 'middle', 24))
+
+
+def ladder():
+    foot, top, corner = (333.5, 310), (400, 82), (400, 310)
+    save('tangga-dinding', line((400, 40), (400, 310), stroke=GREY, width=10), line((180, 314), (520, 314), stroke=GREY, width=10),
+         line((374, 308), (374, 288), (394, 288), width=2), line(foot, top, stroke=RED, width=6),
+         label(352, 190, '{2,5} m', 'end', 24, RED), label(420, 200, '*t*', size=28), label(366, 348, '{0,7} m', 'middle', 22),
+         label(414, 58, 'dinding', size=20))
+
+
+def two_squares():
+    a, b, y = 85, 155, 56
+    side, l, r = a + b, 60, 340
+    save('bukti-pythagoras', box(l, y, side, side), line((l + a, y), (l + side, y + a), (l + b, y + side), (l, y + b), fill=YELLOW, close=True),
+         box(r, y, side, side), box(r, y, a, a, YELLOW), box(r + a, y + a, b, b, YELLOW),
+         line((r + a, y + a), (r + side, y)), line((r, y + side), (r + a, y + a)),
+         label(l + side / 2, y + side / 2 + 10, '*c*{²}', 'middle', 32), label(r + a / 2, y + a / 2 + 9, '*a*{²}', 'middle', 26),
+         label(r + a + b / 2, y + a + b / 2 + 10, '*b*{²}', 'middle', 32),
+         *(label(x + a / 2, 42, '*a*', 'middle', 24) + label(x + a + b / 2, 42, '*b*', 'middle', 24) for x in (l, r)),
+         label(l - 14, y + b / 2 + 6, '*b*', 'end', 24), label(l - 14, y + b + a / 2 + 6, '*a*', 'end', 24),
+         label(l + side / 2, 330, 'sisa: satu persegi', 'middle', 20), label(r + side / 2, 330, 'sisa: dua persegi', 'middle', 20))
+
+
+def shadows():
+    ground, pole, person = 290, (120, 50), (440, 242)
+    tips = (300, ground), (476, ground)
+    slope = direction(tips[0], pole)
+    save('bayangan-tiang', *(arc(tip, size, slope, 180, wedge=YELLOW) for tip, size in zip(tips, (48, 20))),
+         line((60, ground), (590, ground), stroke=GREY, width=2), line(pole, tips[0], stroke=RED, dash='10 8'), line(person, tips[1], stroke=RED, width=2),
+         line((120, ground), pole, width=6), line((120, ground), tips[0], width=5), line((440, ground), (440, 254), width=5), circle((440, 249), 7, fill=INK, width=0),
+         line((440, ground), tips[1], width=5), label(102, 178, '*t*', 'end', 28), label(210, 322, '{6} m', 'middle', 22),
+         label(424, 272, '{1,6} m', 'end', 22), label(458, 322, '{1,2} m', 'middle', 22), label(232, 150, 'sinar matahari', size=20, fill=RED))
+
+
+def nested_triangles():
+    a, b, c = (300, 50), (110, 295), (520, 295)
+    d, e = ((a[0] + 2 * (q[0] - a[0]) / 3, a[1] + 2 * (q[1] - a[1]) / 3) for q in (b, c))
+    save('segitiga-bersarang', line(a, d, e, fill=YELLOW, close=True), line(a, b, c, close=True, width=4), line(d, e, stroke=RED, width=5),
+         label(300, 38, '*A*', 'middle', 26), label(94, 306, '*B*', 'end', 26), label(536, 306, '*C*', size=26),
+         label(d[0] - 14, d[1] + 4, '*D*', 'end', 26), label(e[0] + 14, e[1] + 4, '*E*', size=26),
+         label(222, 132, '{4}', 'end', 26), label(150, 278, '{2}', 'middle', 26), label(310, d[1] - 14, '{6}', 'middle', 26, RED), label(315, 334, '{?}', 'middle', 28))
+
+
+def scaled_area():
+    unit, x, y = 72, 340, 50
+    save('luas-skala', box(120, y + 2 * unit, unit, unit, YELLOW), *(box(x + unit * i, y + unit * j, unit, unit, YELLOW if (i, j) == (0, 2) else '#fff') for i in range(3) for j in range(3)),
+         label(104, y + 2.5 * unit + 8, '{1}', 'end', 24), label(x - 16, y + 1.5 * unit + 8, '{3}', 'end', 24),
+         label(156, 308, 'luas {1}', 'middle'), label(x + 1.5 * unit, 308, 'luas {9}', 'middle'))
+
+
+def sliced_circle():
+    c, r, y = (130, 165), 95, 118
+    step, tall = 2 * r * math.sin(math.radians(15)), r * math.cos(math.radians(15))
+    def slice_at(center, start, fill):
+        (x1, y1), (x2, y2) = at(center, r, start), at(center, r, start + 30)
+        return (f'<path d="M{center[0]:.1f} {center[1]:.1f}L{x1:.1f} {y1:.1f}A{r} {r} 0 0 0 {x2:.1f} {y2:.1f}Z" '
+                f'fill="{fill}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>')
+    x = 285
+    save('potongan-lingkaran', *(slice_at(c, 30 * i, '#fff' if i < 6 else YELLOW) for i in range(12)),
+         *(slice_at((x + step * i, y), 255, YELLOW) for i in range(6)), *(slice_at((x + step * (i + .5), y + tall), 75, '#fff') for i in range(6)),
+         line((x - step / 2, 238), (x + step * 5.5, 238), stroke=RED, width=3), label(x + step * 2.5, 270, 'alas = *πr*', 'middle', 24, RED),
+         label(x + step * 5.5 + 30, 172, '*r*', size=26), label(130, 296, 'keliling = {2}*πr*', 'middle', 22))
+
+
+def inscribed_angle():
+    o, r = (320, 178), 145
+    a, b, c = at(o, r, 215), at(o, r, 325), at(o, r, 100)
+    save('sudut-keliling', arc(o, 40, 215, 325, wedge=YELLOW), arc(c, 52, direction(c, a), direction(c, b), wedge=YELLOW), circle(o, r),
+         arc(o, r, 215, 325, width=6), line(a, o, b, width=4), line(a, c, b, stroke=RED, width=4), circle(o, 5, fill=INK),
+         label(o[0], o[1] + 66, '{110°}', 'middle', 24), label(c[0] + 6, c[1] + 82, '{55°}', 'middle', 24, RED),
+         label(a[0] - 14, a[1] + 18, '*A*', 'end', 26), label(b[0] + 14, b[1] + 18, '*B*', size=26))
+
+
+def cylinder(x, top, radius, high, fill='#fff'):
+    flat = radius * .28
+    body = (f'<path d="M{x - radius} {top}V{top + high}A{radius} {flat:.1f} 0 0 0 {x + radius} {top + high}V{top}" fill="{fill}" stroke="{INK}" stroke-width="3"/>')
+    return body + ellipse((x, top), radius, round(flat, 1), fill)
+
+
+def cylinder_net():
+    r, high, x, y = 36, 123, 320, 118
+    wide = 2 * math.pi * r
+    save('jaring-tabung', cylinder(140, y, r, high, YELLOW), arrow((215, y + high / 2), (275, y + high / 2)), box(x, y, wide, high, YELLOW),
+         circle((x + wide / 2, y - r - 1.5), r, fill=YELLOW), circle((x + wide / 2, y + high + r + 1.5), r, fill=YELLOW),
+         line((x + wide / 2, y - r), (x + wide / 2 + r, y - r), width=2), label(x + wide / 2 + 46, y - r + 8, '*r*', size=26),
+         line((x, y + 4), (x + wide, y + 4), stroke=RED, width=5), label(x + 6, y - 14, '{2}*πr*', size=26, fill=RED), label(x + wide + 16, y + high / 2 + 8, '*t*', size=28),
+         label(90, y + high / 2 + 8, '*t*', 'end', 28))
+
+
+def cones_fill_cylinder():
+    r, high, top = 48, 150, 80
+    cone = lambda x: (f'<path d="M{x - r} {top + high}L{x} {top}L{x + r} {top + high}A{r} 13.4 0 0 1 {x - r} {top + high}Z" fill="{YELLOW}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    save('kerucut-tabung', *(cone(x) for x in (80, 200, 320)), arrow((392, 165), (452, 165)), cylinder(530, top, r, high, YELLOW),
+         label(200, 296, 'tiga kerucut', 'middle', 24), label(530, 296, 'satu tabung', 'middle', 24))
+
+
 OUT.mkdir(parents=True, exist_ok=True)
 for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, ferris_wheel, sine_equation, labelled_triangle, home_to_school,
              taxi_fare, limit_hole, parking_fee, secant_tangent, absolute_value, peak_and_valley, garden, thin_rectangles,
              distance_area, area_below, biased_and_random, travel_bars, balance, extreme_value, waiting_times, quartiles, box_plot,
              dice_events, marble_tree, scatter_line, correlation_patterns, two_brackets, square_of_sum, scales,
-             canteen_lines, line_pairs, difference_of_squares, park, discriminant, flipped_order, interval, quadratic_sign):
+             canteen_lines, line_pairs, difference_of_squares, park, discriminant, flipped_order, interval, quadratic_sign,
+             crossing_lines, parallel_rails, angle_sum, base_and_height, ladder, two_squares, shadows, nested_triangles, scaled_area,
+             sliced_circle, inscribed_angle, cylinder_net, cones_fill_cylinder):
     draw()

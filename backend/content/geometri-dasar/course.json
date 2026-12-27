@@ -1,0 +1,13 @@
+{
+  "id": "5d43936f-eb18-499c-96f0-5afd2a0b9799",
+  "title": "Geometri Dasar",
+  "description": "Sudut, segitiga, lingkaran, dan bangun ruang, bekal sebelum belajar trigonometri.",
+  "lessons": [
+    {"id": "cbd871aa-b9cf-4b39-a596-16aad26e1eec", "title": "Sudut dan garis sejajar", "file": "1-sudut-garis.md"},
+    {"id": "1e74f69a-1ff9-43e7-b4b3-2198c54b3809", "title": "Segitiga", "file": "2-segitiga.md"},
+    {"id": "0f0be58f-d9ae-4816-b7f0-73456f6e21f5", "title": "Teorema Pythagoras", "file": "3-pythagoras.md"},
+    {"id": "a4907eea-f713-496f-838a-f7348b390c65", "title": "Kesebangunan", "file": "4-kesebangunan.md"},
+    {"id": "c214f01d-a739-4d93-9eae-17e9728cb6bd", "title": "Lingkaran", "file": "5-lingkaran.md"},
+    {"id": "dba74fc0-14c8-4703-870d-cdea937c7b97", "title": "Volume dan luas permukaan", "file": "6-bangun-ruang.md"}
+  ]
+}
