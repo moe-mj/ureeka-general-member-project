@@ -1,0 +1,13 @@
+{
+  "id": "1ffadc14-5985-4ab6-aa59-0c19b2f435f2",
+  "title": "Barisan dan Deret",
+  "description": "Menemukan pola bilangan dan menjumlahkannya, dari kursi bioskop sampai deret tak hingga.",
+  "lessons": [
+    {"id": "34a45da0-caef-47ef-95d3-2a9fb48ad87f", "title": "Pola dan barisan", "file": "1-pola.md"},
+    {"id": "cc496d55-8cfd-4edf-aa13-d9dd3668e4a7", "title": "Barisan aritmetika", "file": "2-barisan-aritmetika.md"},
+    {"id": "b65b6a12-350d-4ebf-a80f-efb708e5abd1", "title": "Deret aritmetika", "file": "3-deret-aritmetika.md"},
+    {"id": "4fb95240-fbe8-4d86-afd8-62e261f461a7", "title": "Barisan geometri", "file": "4-barisan-geometri.md"},
+    {"id": "faa5194e-69b9-44db-9862-d2cb3b1857aa", "title": "Deret geometri", "file": "5-deret-geometri.md"},
+    {"id": "89348c52-de9f-4f6e-a1e8-581014a7a66c", "title": "Deret tak hingga", "file": "6-tak-hingga.md"}
+  ]
+}

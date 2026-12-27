@@ -807,6 +807,108 @@ def straightened_growth():
     save('grafik-skala-log', *shapes)
 
 
+def matchsticks():
+    side, tall, base, shapes = 84, 84 * math.sin(math.radians(60)), 220, []
+    for x, count in ((50, 1), (190, 2), (390, 3)):
+        spot = lambda i: (x + side / 2 * i, base if i % 2 == 0 else base - tall)
+        sticks = [(spot(0), spot(1)), (spot(0), spot(2)), (spot(1), spot(2))] + [pair for i in range(1, count) for pair in ((spot(i), spot(i + 2)), (spot(i + 1), spot(i + 2)))]
+        for a, b in sticks:
+            near, far = [(a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])) for t in (.1, .9)]
+            shapes += [line(near, far, stroke=YELLOW, width=7), circle(far, 5.5, fill=RED, width=0)]
+        shapes.append(label(x + side * (count + 1) / 4, 268, f'{{{2 * count + 1}}} batang', 'middle', 22))
+    save('korek-api', *shapes)
+
+
+def fibonacci_squares():
+    u, x0, y0 = 26, 151, 52
+    squares = ((0, 0, 8, YELLOW), (8, 0, 5, '#fff'), (10, 5, 3, YELLOW), (8, 6, 2, '#fff'), (8, 5, 1, YELLOW), (9, 5, 1, '#fff'))
+    save('persegi-fibonacci', *(box(x0 + u * x, y0 + u * y, u * n, u * n, fill) + label(x0 + u * (x + n / 2), y0 + u * (y + n / 2) + min(12, 5 + n), f'{{{n}}}', 'middle', {8: 40, 5: 34, 3: 28, 2: 24, 1: 18}[n])
+                                for x, y, n, fill in squares),
+         label(x0 + 6.5 * u, 38, '{13}', 'middle', 24), label(x0 - 14, y0 + 4 * u + 8, '{8}', 'end', 24), label(320, 304, 'luas {13 × 8 = 104}', 'middle', 22))
+
+
+def dots_on_line():
+    o = (90, 300)
+    p = plane(o, 80, 10.4)
+    save('titik-aritmetika', axes(o, o[0], 610, 34, 300), line(p(.5, 1), p(6.3, 24.2), stroke=GREY, dash='10 8', width=2),
+         line(p(3, 11), p(4, 11), p(4, 15), width=2), *(dot(p(n, 4 * n - 1)) for n in range(1, 7)),
+         *(label(p(n, 0)[0], 328, f'{{{n}}}', 'middle', 22) for n in range(1, 7)), *(label(76, p(0, v)[1] + 8, f'{{{v}}}', 'end', 22) for v in (3, 11, 19)),
+         label(p(4, 0)[0] + 12, 172, '{+ 4}', size=22, fill=RED), label(p(3.5, 0)[0], 208, '{1}', 'middle', 22),
+         label(104, 44, 'nilai suku', size=20), label(608, 352, 'nomor suku, *n*', 'end', 20))
+
+
+def double_staircase():
+    u, x0, y0 = 42, 194, 60
+    save('tangga-ganda', *(box(x0 + u * i, y0 + u * j, u, u, YELLOW if i <= j else '#fff', 2) for j in range(5) for i in range(6)),
+         line(*(q for j in range(5) for q in ((x0 + u * (j + 1), y0 + u * j), (x0 + u * (j + 1), y0 + u * (j + 1)))), stroke=RED, width=5),
+         label(x0 + 3 * u, 46, '{6}', 'middle', 26), label(x0 - 16, y0 + 2.5 * u + 9, '{5}', 'end', 26),
+         label(320, 312, '{1 + 2 + 3 + 4 + 5 = 15}', 'middle', 24))
+
+
+def odd_layers():
+    u, x0, y0 = 48, 200, 40
+    save('ganjil-persegi', *(box(x0 + u * i, y0 + u * j, u, u, YELLOW if max(i, 4 - j) % 2 == 0 else '#fff', 2) for i in range(5) for j in range(5)),
+         *(label(x0 + u * (k + .5), y0 + u * (4 - k + .5) + 9, f'{{{2 * k + 1}}}', 'middle', 26, RED) for k in range(5)),
+         label(320, 322, '{1 + 3 + 5 + 7 + 9 = 5²}', 'middle', 24))
+
+
+def message_tree():
+    start, first = (90, 170), [(300, 60), (300, 170), (300, 280)]
+    second = [(510, y + d) for _, y in first for d in (-34, 0, 34)]
+    save('pesan-berantai', *(line(start, q, width=2) for q in first), *(line(first[i // 3], q, width=2) for i, q in enumerate(second)),
+         circle(start, 18, fill=INK), *(circle(q, 15, fill=YELLOW) for q in first), *(circle(q, 11, fill=RED, stroke='#fff', width=2) for q in second),
+         label(90, 222, 'kamu', 'middle', 22), label(300, 344, '{3} orang', 'middle', 22), label(510, 350, '{9} orang', 'middle', 22))
+
+
+def bouncing_ball():
+    ground, unit, x, shapes = 290, 112, 90, []
+    shapes.append(line((x, ground - 2 * unit), (x, ground), width=4))
+    marks = [(x, 2)]
+    for n in range(1, 5):
+        high = 2 * .8 ** n
+        half = 74 * math.sqrt(high / 2)
+        peak = x + half
+        shapes.append(curve(lambda v: ground - unit * high * (1 - ((v - peak) / half) ** 2), x, peak + half))
+        if n < 4:
+            marks.append((peak, high))
+        x = peak + half
+    save('bola-memantul', line((50, ground + 2), (610, ground + 2), stroke=GREY, width=3), *shapes, *(guide((x, ground - unit * h), (x, ground)) for x, h in marks[1:]),
+         *(circle((x, ground - unit * h), 11, fill=RED, stroke='#fff', width=2) for x, h in marks),
+         label(72, 74, '{2} m', 'end', 22), *(label(x, ground - unit * h - 20, text, 'middle', 22) for (x, h), text in zip(marks[1:], ('{1,6} m', '{1,28} m', '{1,02} m'))))
+
+
+def chessboard():
+    u, x0, y0 = 36, 60, 36
+    save('papan-catur', *(box(x0 + u * i, y0 + u * j, u, u, YELLOW if (i + j) % 2 == 0 else '#fff', 1) for i in range(8) for j in range(8)), box(x0, y0, 8 * u, 8 * u, 'none'),
+         *(label(x0 + u * (i + .5), y0 + 24, f'{{{2 ** i}}}', 'middle', 17 if i < 7 else 16) for i in range(8)), dot((x0 + 7.5 * u, y0 + 7.5 * u)),
+         line((x0 + 7.5 * u + 10, y0 + 7.5 * u), (400, y0 + 7.5 * u), stroke=RED, width=2), label(412, y0 + 7.5 * u + 9, '{2}', size=30, fill=RED), label(429, y0 + 7.5 * u - 5, '{63}', size=18, fill=RED),
+         label(456, y0 + 7.5 * u + 8, 'butir', size=22), label(412, y0 + 7.5 * u - 38, 'kotak ke-64', size=22), label(368, 60, 'setiap kotak dua kali', size=22), label(368, 90, 'kotak sebelumnya', size=22))
+
+
+def halved_square():
+    x, y, w, h, shapes = 180, 30, 280, 280, []
+    for i in range(1, 8):
+        if i % 2:
+            shapes.append(box(x, y, w / 2, h, YELLOW if i == 1 else '#fff', 2))
+            at_label, x, w = (x + w / 4, y + h / 2), x + w / 2, w / 2
+        else:
+            shapes.append(box(x, y, w, h / 2, '#fff' if i != 4 else YELLOW, 2))
+            at_label, y, h = (x + w / 2, y + h / 4), y + h / 2, h / 2
+        if i <= 4:
+            shapes.append(label(at_label[0], at_label[1] + (10 if i < 4 else 6), f'{{1/{2 ** i}}}', 'middle', (34, 30, 26, 22)[i - 1]))
+    save('persegi-setengah', *shapes, box(180, 30, 280, 280, 'none', 4), label(320, 344, 'luas seluruhnya {1}', 'middle', 22))
+
+
+def partial_sums():
+    o = (90, 300)
+    p = plane(o, 72, 220)
+    sums = [1 - .5 ** n for n in range(1, 8)]
+    save('jumlah-sebagian', axes(o, o[0], 620, 34, 300), line(p(0, 1), p(7.3, 1), stroke=RED), *(line(p(n, 0), p(n, v), stroke=GREY, width=2) for n, v in enumerate(sums, 1)),
+         *(circle(p(n, v), 7, fill=INK, stroke='#fff', width=2) for n, v in enumerate(sums, 1)), label(76, 88, '{1}', 'end', 24, RED),
+         *(label(p(n, 0)[0] + 10, p(n, v)[1] + 24, text, size=20) for n, v, text in zip((1, 2, 3), sums, ('{1/2}', '{3/4}', '{7/8}'))),
+         *(label(p(n, 0)[0], 328, f'{{{n}}}', 'middle', 22) for n in range(1, 8)), label(104, 44, 'jumlah sebagian', size=20), label(612, 352, 'banyak suku', 'end', 20))
+
+
 OUT.mkdir(parents=True, exist_ok=True)
 for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, ferris_wheel, sine_equation, labelled_triangle, home_to_school,
              taxi_fare, limit_hole, parking_fee, secant_tangent, absolute_value, peak_and_valley, garden, thin_rectangles,
@@ -816,5 +918,7 @@ for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, 
              crossing_lines, parallel_rails, angle_sum, base_and_height, ladder, two_squares, shadows, nested_triangles, scaled_area,
              sliced_circle, inscribed_angle, cylinder_net, cones_fill_cylinder,
              paper_stacks, falling_powers, square_of_fifty, compound_interest, half_life, log_round_trip, mirrored_curves, doubling_time,
-             two_scales, straightened_growth):
+             two_scales, straightened_growth,
+             matchsticks, fibonacci_squares, dots_on_line, double_staircase, odd_layers, message_tree, bouncing_ball, chessboard,
+             halved_square, partial_sums):
     draw()
