@@ -13,6 +13,8 @@ Jika kamu hanya bertanya kepada tim basket yang berlatih setiap pagi, jawabannya
 
 Cara yang baik adalah memilih secara **acak**, sehingga setiap siswa punya peluang yang sama untuk terpilih. Misalnya, undi 60 nama dari daftar seluruh siswa.
 
+![Dua gambar populasi yang sama. Pada sampel bias, semua yang terpilih berasal dari satu sudut. Pada sampel acak, yang terpilih tersebar di seluruh populasi.](/diagrams/sampel-acak.svg)
+
 **Hati-hati:** sampel yang besar belum tentu baik. Seratus jawaban dari kelompok yang sama tetap bias.
 
 ## Jenis data
@@ -43,6 +45,8 @@ $$
 **Frekuensi** adalah banyaknya kemunculan. Persentasenya didapat dengan membagi frekuensi dengan jumlah seluruh data, misalnya
 
 $$\frac{18}{40} \cdot 100\% = 45\%$$
+
+![Diagram batang cara berangkat 40 siswa: motor 18 (45%), jalan kaki 10 (25%), angkot 8 (20%), mobil 4 (10%).](/diagrams/cara-berangkat.svg)
 
 Persentase memudahkan kita membandingkan kelompok yang ukurannya berbeda. Periksa juga jumlahnya: seluruh persentase harus $100\%$, kecuali ada selisih kecil karena pembulatan.
 

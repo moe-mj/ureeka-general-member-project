@@ -12,6 +12,8 @@ $$\bar{x} = \frac{10 + 12 + 12 + 15 + 16}{5} = \frac{65}{5} = 13$$
 
 Artinya, jika seluruh uang itu dibagi sama rata, setiap orang mendapat Rp13.000.
 
+![Data 10, 12, 12, 15, dan 16 diletakkan sebagai beban di atas papan. Papan itu seimbang jika ditumpu di rata-ratanya, yaitu 13.](/diagrams/rata-rata-seimbang.svg)
+
 ## Median
 
 **Median** adalah nilai tengah setelah data **diurutkan**. Pada lima data tadi, nilai tengahnya data ketiga, yaitu $12$.
@@ -37,6 +39,8 @@ $$\bar{x} = \frac{150}{6} = 25$$
 $$\text{median} = \frac{12 + 15}{2} = 13{,}5$$
 
 Rata-ratanya melonjak dari $13$ menjadi $25$, padahal lima dari enam orang uang sakunya jauh di bawah angka itu. Mediannya hampir tidak berubah.
+
+![Garis bilangan uang saku enam orang. Lima data berkumpul di antara 10 dan 16, satu data di 85. Mediannya 13,5, sedangkan rata-ratanya tertarik ke 25.](/diagrams/nilai-ekstrem.svg)
 
 Karena itu, median sering lebih cocok untuk data yang memiliki nilai ekstrem, seperti penghasilan atau harga rumah.
 

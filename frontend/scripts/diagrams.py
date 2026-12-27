@@ -325,8 +325,135 @@ def area_below():
          label(536, 62, '*y*{ = }*x*{ − 2}', 'end', 22))
 
 
+def biased_and_random():
+    spot = lambda left, i: (left + 24 * (i % 10), 40 + 24 * (i // 10))
+    clump = {0, 1, 2, 3, 10, 11, 12, 13, 20, 21, 22, 23}
+    spread = {4, 11, 18, 27, 32, 45, 49, 56, 63, 78, 81, 95}
+    save('sampel-acak', *(circle(spot(left, i), 8, fill=RED if i in chosen else '#fff', stroke=RED if i in chosen else GREY, width=2)
+                          for left, chosen in ((52, clump), (372, spread)) for i in range(100)),
+         label(160, 306, 'bias', 'middle'), label(160, 336, 'dari satu kelompok saja', 'middle', 20),
+         label(480, 306, 'acak', 'middle'), label(480, 336, 'dari seluruh populasi', 'middle', 20))
+
+
+def travel_bars():
+    left, unit = 160, 21
+    rows = [('motor', 18, 45), ('jalan kaki', 10, 25), ('angkot', 8, 20), ('mobil', 4, 10)]
+    shapes = []
+    for i, (name, count, percent) in enumerate(rows):
+        y, end = 42 + 72 * i, left + unit * count
+        shapes += [area((left, y), (end, y), (end, y + 46), (left, y + 46)), label(left - 14, y + 31, name, 'end', 22),
+                   label(end + 12, y + 31, f'{{{count}}}', size=22), label(left + 12, y + 31, f'{{{percent}%}}', size=22)]
+    save('cara-berangkat', *shapes, line((left, 26), (left, 320), stroke=GREY, width=2))
+
+
+def balance():
+    x, beam = lambda value: 320 + 75 * (value - 13), 220
+    save('rata-rata-seimbang', line((60, beam), (580, beam), width=6),
+         line((320, beam + 5), (290, 282), (350, 282), width=3, fill=YELLOW, close=True),
+         *(circle((x(value), beam - 20 - 34 * level), 15, fill=RED, stroke='#fff', width=2)
+           for value, level in ((10, 0), (12, 0), (12, 1), (15, 0), (16, 0))),
+         *(label(x(value), 254, f'{{{value}}}', 'middle', 22) for value in (10, 12, 15, 16)),
+         label(320, 318, 'rata-rata {13}', 'middle'), label(320, 70, 'uang saku (ribu rupiah)', 'middle', 20))
+
+
+def extreme_value():
+    x, y = lambda value: 60 + 6 * value, 210
+    small = lambda value, level=0: circle((x(value), y - 9 - 13 * level), 6, fill=RED, stroke='#fff', width=1)
+    save('nilai-ekstrem', line((x(0), y), (x(90), y), stroke=GREY, width=2),
+         *(line((x(v), y), (x(v), y + 8), stroke=GREY, width=2) + label(x(v), y + 34, f'{{{v}}}', 'middle', 20) for v in (0, 30, 60, 90)),
+         *(small(*item) for item in ((10,), (12,), (12, 1), (15,), (16,), (85,))),
+         line((x(13.5), 100), (x(13.5), y - 30)), label(x(13.5) - 4, 86, 'median {13,5}', 'middle', 22),
+         line((x(25), 150), (x(25), y), stroke=RED), label(x(25) + 12, 160, 'rata-rata {25}', size=22, fill=RED),
+         label(x(85), y - 30, 'teman baru', 'middle', 20), label(320, 300, 'uang saku (ribu rupiah)', 'middle', 20))
+
+
+def waiting_times():
+    x = lambda minutes: 90 + 42 * minutes
+    shapes = []
+    for name, base, data in (('A', 140, ((6, 0), (7, 0), (7, 1), (7, 2), (8, 0))), ('B', 270, ((3, 0), (5, 0), (7, 0), (9, 0), (11, 0)))):
+        shapes += [line((x(0), base), (x(12), base), stroke=GREY, width=2), label(70, base + 6, f'Jalur {name}', 'end', 20),
+                   *(circle((x(v), base - 14 - 25 * level), 11, fill=RED, stroke='#fff', width=2) for v, level in data)]
+    save('menunggu-angkot', guide((x(7), 52), (x(7), 270)), *shapes, label(x(7), 40, 'rata-rata {7}', 'middle', 22),
+         *(label(x(v), 300, f'{{{v}}}', 'middle', 22) for v in (0, 3, 5, 7, 9, 11)), label(x(6), 336, 'lama menunggu (menit)', 'middle', 20))
+
+
+def quartiles():
+    data, x, y = (2, 3, 5, 6, 7, 8, 9, 10, 12, 13, 30), lambda i: 70 + 50 * i, 170
+    marks = {2: 'Q1', 5: 'Q2', 8: 'Q3'}
+    brace = lambda a, b: line((x(a) - 16, 204), (x(a) - 16, 214), (x(b) + 16, 214), (x(b) + 16, 204), width=2)
+    save('kuartil', *(circle((x(i), y - 8), 22, fill=YELLOW, stroke='none', width=0) for i in marks),
+         *(label(x(i), y, f'{{{value}}}', 'middle', 24) for i, value in enumerate(data)),
+         *(line((x(i), 104), (x(i), 134), stroke=RED) + label(x(i) - 6, 92, f'*Q*', 'middle', 26, RED)
+           + label(x(i) + 7, 98, f'{{{name[1]}}}', size=17, fill=RED) for i, name in marks.items()),
+         label(x(5), 54, 'median', 'middle', 22), brace(0, 4), brace(6, 10),
+         label(x(2), 246, 'setengah bawah', 'middle', 22), label(x(8), 246, 'setengah atas', 'middle', 22))
+
+
+def box_plot():
+    x, mid, axis = lambda value: 50 + 17 * value, 150, 250
+    save('diagram-kotak-garis', line((x(0), axis), (x(32), axis), stroke=GREY, width=2),
+         *(line((x(v), axis), (x(v), axis + 8), stroke=GREY, width=2) + label(x(v), axis + 34, f'{{{v}}}', 'middle', 20)
+           for v in (2, 5, 8, 30)), label(x(12) + 5, axis + 34, '{12}', 'end', 20), label(x(13) - 2, axis + 34, '{13}', size=20),
+         *(line((x(v), axis), (x(v), axis + 8), stroke=GREY, width=2) for v in (12, 13)),
+         line((x(2), mid), (x(5), mid)), line((x(12), mid), (x(13), mid)),
+         *(line((x(v), mid - 18), (x(v), mid + 18)) for v in (2, 13)),
+         line((x(5), mid - 38), (x(12), mid - 38), (x(12), mid + 38), (x(5), mid + 38), fill=YELLOW, close=True),
+         line((x(8), mid - 38), (x(8), mid + 38), width=5), dot((x(30), mid)), label(x(30), mid - 22, 'pencilan', 'middle', 22, RED),
+         guide((x(22.5), 84), (x(22.5), axis)), label(x(22.5), 70, 'batas atas {22,5}', 'middle', 20),
+         label(x(8), 96, 'median', 'middle', 20), label(320, 326, 'lama menunggu (menit)', 'middle', 20))
+
+
+def dice_events():
+    left, right = (255, 175), (385, 175)
+    half = math.degrees(math.acos(65 / 115))
+    (x1, y1), (x2, y2) = at(left, 115, half), at(left, 115, -half)
+    save('genap-atau-lebih', line((60, 28), (580, 28), (580, 332), (60, 332), stroke=GREY, width=2, close=True),
+         f'<path d="M{x1:.1f} {y1:.1f}A115 115 0 0 1 {x2:.1f} {y2:.1f}A115 115 0 0 1 {x1:.1f} {y1:.1f}Z" fill="{YELLOW}"/>',
+         circle(left, 115), circle(right, 115), label(196, 150, '{2}', 'middle', 30), label(196, 220, '{4}', 'middle', 30),
+         label(320, 186, '{6}', 'middle', 30, RED), label(444, 186, '{5}', 'middle', 30),
+         label(100, 300, '{1}', 'middle', 30), label(540, 300, '{3}', 'middle', 30),
+         label(160, 58, 'genap', 'middle', 22), label(480, 58, 'lebih dari {4}', 'middle', 22))
+
+
+def marble_tree():
+    start, reds, blues = (50, 180), (240, 100), (240, 260)
+    ends = [(430, 52), (430, 140), (430, 220), (430, 308)]
+    ball = lambda p, red: circle(p, 14, fill=RED if red else '#fff', stroke=RED if red else INK)
+    save('dua-bola', line(start, blues), line(reds, ends[1]), line(blues, ends[2]), line(blues, ends[3]),
+         line(start, reds, ends[0], stroke=RED, width=5), circle(start, 6, fill=INK), ball(reds, True), ball(blues, False),
+         *(ball(p, i in (0, 2)) for i, p in enumerate(ends)),
+         label(134, 124, '{3/5}', 'end', 22, RED), label(134, 252, '{2/5}', 'end', 22),
+         label(326, 62, '{2/4}', 'end', 22, RED), label(326, 150, '{2/4}', 'end', 22),
+         label(326, 226, '{3/4}', 'end', 22), label(326, 312, '{1/4}', 'end', 22),
+         label(456, 60, 'merah, merah', size=20, fill=RED), label(456, 147, 'merah, biru', size=20),
+         label(456, 227, 'biru, merah', size=20), label(456, 315, 'biru, biru', size=20))
+
+
+def scatter_line():
+    o = (100, 300)
+    p = lambda hours, score: (o[0] + 82 * hours, o[1] - 6.2 * (score - 50))
+    fit = lambda hours: 52.5 + 6.5 * hours
+    save('diagram-pencar', axes(o, o[0], 610, 40, 300), line(p(.6, fit(.6)), p(5.5, fit(5.5)), width=4),
+         *(dot(p(*pair)) for pair in ((1, 60), (2, 65), (3, 70), (4, 80), (5, 85))),
+         *(label(p(v, 50)[0], 328, f'{{{v}}}', 'middle', 22) for v in range(1, 6)),
+         *(label(88, p(0, v)[1] + 8, f'{{{v}}}', 'end', 22) for v in (50, 60, 70, 80)),
+         label(114, 50, 'nilai', size=20), label(608, 350, 'lama belajar (jam)', 'end', 20),
+         label(330, 122, 'garis regresi', 'end', 22))
+
+
+def correlation_patterns():
+    xs = (-1, -.75, -.5, -.25, 0, .25, .5, .75, 1)
+    wobble = (.12, -.14, .1, -.08, .13, -.12, .08, -.13, .1)
+    panels = ((110, 'naik', 'dekat {1}', lambda x: .8 * x, wobble), (320, 'turun', 'dekat {−1}', lambda x: -.8 * x, wobble),
+              (530, 'huruf U', 'dekat {0}', lambda x: 1.6 * x * x - .8, (0,) * 9))
+    save('pola-korelasi', *(line((c - 84, 50), (c - 84, 230), (c + 84, 230), stroke=GREY, width=2)
+                            + ''.join(circle((c + 68 * x, 140 - 74 * (f(x) + w)), 6, fill=RED, stroke='#fff', width=1) for x, w in zip(xs, noise))
+                            + label(c, 272, name, 'middle', 22) + label(c, 306, '*r* ' + value, 'middle', 22) for c, name, value, f, noise in panels))
+
+
 OUT.mkdir(parents=True, exist_ok=True)
 for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, ferris_wheel, sine_equation, labelled_triangle, home_to_school,
              taxi_fare, limit_hole, parking_fee, secant_tangent, absolute_value, peak_and_valley, garden, thin_rectangles,
-             distance_area, area_below):
+             distance_area, area_below, biased_and_random, travel_bars, balance, extreme_value, waiting_times, quartiles, box_plot,
+             dice_events, marble_tree, scatter_line, correlation_patterns):
     draw()

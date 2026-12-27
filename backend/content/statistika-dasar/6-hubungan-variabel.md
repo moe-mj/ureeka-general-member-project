@@ -29,11 +29,15 @@ Untuk data tadi, $r \approx 0{,}99$, hubungan positif yang sangat kuat. Biasanya
 
 **Hati-hati:** $r$ hanya mengukur pola garis lurus. Data yang membentuk huruf U bisa memiliki $r$ mendekati nol, padahal hubungannya jelas. Selalu lihat diagramnya.
 
+![Tiga diagram pencar: pola naik dengan r dekat 1, pola turun dengan r dekat −1, dan pola huruf U dengan r dekat 0.](/diagrams/pola-korelasi.svg)
+
 ## Garis untuk memprediksi
 
 Garis yang paling cocok dengan data disebut **garis regresi**. Untuk data tadi:
 
 $$\hat{y} = 52{,}5 + 6{,}5x$$
+
+![Diagram pencar lima siswa. Titik-titiknya berada dekat garis regresi yang naik dari kiri ke kanan.](/diagrams/diagram-pencar.svg)
 
 Tanda topi pada $\hat{y}$ berarti nilai perkiraan. Kemiringannya $6{,}5$: setiap tambahan satu jam belajar berkaitan dengan kenaikan nilai rata-rata $6{,}5$ poin pada data ini.
 

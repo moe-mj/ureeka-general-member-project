@@ -6,6 +6,8 @@ $$\text{B: } 3, \; 5, \; 7, \; 9, \; 11$$
 
 Rata-rata keduanya sama, yaitu 7 menit. Namun, jalur A jauh lebih bisa diandalkan. Rata-rata saja tidak menunjukkan perbedaan ini. Kita juga perlu mengukur **penyebaran**.
 
+![Lama menunggu jalur A rapat di antara 6 dan 8 menit, sedangkan jalur B tersebar dari 3 sampai 11 menit. Rata-rata keduanya 7 menit.](/diagrams/menunggu-angkot.svg)
+
 ## Jangkauan
 
 Ukuran paling sederhana adalah **jangkauan**, yaitu data terbesar dikurangi data terkecil:

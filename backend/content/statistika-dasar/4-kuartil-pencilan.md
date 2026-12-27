@@ -17,6 +17,8 @@ Ada sebelas data, jadi mediannya data ke-6, yaitu $Q_2 = 8$. Median itu tidak ki
 - Bagian bawah $2, 3, 5, 6, 7$, sehingga $Q_1 = 5$
 - Bagian atas $9, 10, 12, 13, 30$, sehingga $Q_3 = 12$
 
+![Sebelas data terurut. Median 8 berada di tengah, Q1 = 5 di tengah setengah bawah, dan Q3 = 12 di tengah setengah atas.](/diagrams/kuartil.svg)
+
 Beberapa buku dan aplikasi memakai cara yang sedikit berbeda, sehingga hasil kuartilnya bisa berselisih. Ikuti cara yang dipakai di kelasmu.
 
 ## Jangkauan antarkuartil
@@ -55,6 +57,8 @@ Aturan $1{,}5 \cdot JAK$ hanya menandai data yang perlu diperiksa. Aturan itu ti
 ## Diagram kotak garis
 
 Diagram ini menampilkan lima angka sekaligus: data terkecil, $Q_1$, median, $Q_3$, dan data terbesar. Kotaknya terbentang dari $Q_1$ ke $Q_3$, dengan garis di median. Pencilan biasanya digambar sebagai titik terpisah.
+
+![Diagram kotak garis lama menunggu ojek. Kotak dari 5 sampai 12 dengan garis median di 8, garis tepi dari 2 sampai 13, dan pencilan 30 di luar batas atas 22,5.](/diagrams/diagram-kotak-garis.svg)
 
 Diagram kotak garis berguna untuk membandingkan beberapa kelompok. Kotak yang panjang berarti separuh data di tengah lebih menyebar.
 
