@@ -1,13 +1,29 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
+import { Request } from 'express';
 import { LearningService } from './learning.service';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../jwt/jwt-auth.guard';
+import { UserThrottlerGuard } from '../throttle/throttle.guards';
 import { AdminGuard } from '../jwt/admin.guard';
 import { CreateLearningDto } from './dto/learning.dto';
 
+interface AuthRequest extends Request {
+  user: {
+    userId: number;
+  };
+}
+
 @ApiTags('Learning')
 @ApiBearerAuth()
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, UserThrottlerGuard)
 @Controller('learning')
 export class LearningController {
   constructor(private readonly learningService: LearningService) {}
@@ -15,6 +31,12 @@ export class LearningController {
   @Get()
   getAllCourses() {
     return this.learningService.getAllCourses();
+  }
+
+  // Must stay above ':id', which would match it too.
+  @Get('overview')
+  getOverview(@Req() req: AuthRequest) {
+    return this.learningService.getOverview(req.user.userId);
   }
 
   @Get(':id')
@@ -36,5 +58,13 @@ export class LearningController {
   @Get('module/:moduleId')
   getModuleById(@Param('moduleId') moduleId: string) {
     return this.learningService.getModuleById(moduleId);
+  }
+
+  @Get('module/:moduleId/course')
+  getCourseOfModule(
+    @Req() req: AuthRequest,
+    @Param('moduleId') moduleId: string,
+  ) {
+    return this.learningService.getCourseOfModule(req.user.userId, moduleId);
   }
 }

@@ -15,43 +15,9 @@ export interface CourseLessons {
   lessons: LessonItem[];
 }
 
-interface ModuleRow {
-  id: string;
-  title: string;
-  content: string;
-  courseId: string;
-}
-
-interface ProgressRow {
-  moduleId: string;
-  isCompleted: boolean;
-}
-
 type Failure = { id: string; kind: 'missing' | 'network' };
 
 const statusOf = (error: unknown) => (isAxiosError(error) ? error.response?.status : undefined);
-
-async function loadCourseOf(moduleId: string): Promise<CourseLessons> {
-  const { data: opened } = await api.get<ModuleRow>(`/api/learning/module/${moduleId}`);
-  const [modules, progress, course] = await Promise.allSettled([
-    api.get<ModuleRow[]>(`/api/learning/${opened.courseId}/modules`),
-    api.get<ProgressRow[]>(`/api/progress/course/${opened.courseId}`),
-    api.get<{ title: string }>(`/api/learning/${opened.courseId}`),
-  ]);
-
-  const listed = modules.status === 'fulfilled' ? modules.value.data : [];
-  const rows = listed.some((row) => row.id === opened.id) ? listed : [opened];
-  const finished = new Set(
-    progress.status === 'fulfilled'
-      ? progress.value.data.filter((row) => row.isCompleted).map((row) => row.moduleId)
-      : [],
-  );
-
-  return {
-    title: course.status === 'fulfilled' ? course.value.data.title : '',
-    lessons: rows.map(({ id, title, content }) => ({ id, title, content, done: finished.has(id) })),
-  };
-}
 
 /** The whole course is kept, so moving between its lessons needs no request. */
 export function useLesson(moduleId: string) {
@@ -68,9 +34,10 @@ export function useLesson(moduleId: string) {
     if (!mustLoad) return;
     let cancelled = false;
 
-    loadCourseOf(moduleId)
-      .then((loaded) => {
-        if (!cancelled) setCourse(loaded);
+    api
+      .get<CourseLessons>(`/api/learning/module/${moduleId}/course`)
+      .then(({ data }) => {
+        if (!cancelled) setCourse(data);
       })
       .catch((error) => {
         if (cancelled) return;

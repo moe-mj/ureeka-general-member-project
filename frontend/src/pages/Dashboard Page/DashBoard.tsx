@@ -10,7 +10,7 @@ import './DashBoard.css';
 
 /** The course to put in front: one already underway, then one not started. */
 function pickLead(courses: Course[]) {
-  const open = courses.filter((course) => course.next && !course.problem);
+  const open = courses.filter((course) => course.next);
   return open.find((course) => course.doneCount > 0) ?? open[0];
 }
 
@@ -38,8 +38,7 @@ function Lead({ courses }: { courses: Course[] }) {
     );
   }
 
-  const allLoaded = courses.every((course) => !course.problem);
-  const finished = allLoaded && courses.find((course) => course.lessons.length > 0 && !course.next);
+  const finished = courses.find((course) => course.lessons.length > 0 && !course.next);
   if (finished) {
     return (
       <section className="lead" aria-label="Finished course">

@@ -1,18 +1,16 @@
 import { Link } from 'react-router-dom';
 import type { Course } from './useCourses';
 
-function progressText({ lessons, doneCount, problem }: Course) {
-  if (problem === 'lessons') return 'Lessons didn’t load';
+function progressText({ lessons, doneCount }: Course) {
   if (lessons.length === 0) return 'No lessons yet';
-  if (problem === 'progress') return 'Progress didn’t load';
   if (doneCount === lessons.length) return 'Finished';
   return `${doneCount} of ${lessons.length} lessons done`;
 }
 
 function CourseRow({ course }: { course: Course }) {
-  const { title, description, lessons, doneCount, next, problem } = course;
+  const { title, description, lessons, doneCount, next } = course;
   const target = next ?? lessons[0];
-  const action = !next ? 'Review' : doneCount > 0 ? 'Continue' : problem ? 'Open' : 'Start';
+  const action = !next ? 'Review' : doneCount > 0 ? 'Continue' : 'Start';
 
   return (
     <li className="course">
@@ -22,7 +20,7 @@ function CourseRow({ course }: { course: Course }) {
       </div>
       <div className="course-progress">
         <p>{progressText(course)}</p>
-        {lessons.length > 0 && !problem && (
+        {lessons.length > 0 && (
           <div className="course-ticks" aria-hidden="true">
             {lessons.map((lesson) => (
               <span
