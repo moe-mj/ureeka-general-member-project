@@ -1,0 +1,13 @@
+{
+  "id": "2f62168c-9fef-4812-b176-57361b1e3aa7",
+  "title": "Fungsi dan Grafik",
+  "description": "Membaca, menggeser, merangkai, dan membalik fungsi, bekal sebelum belajar kalkulus.",
+  "lessons": [
+    {"id": "b4872f00-4e81-4756-a34f-8eed3ab89d0f", "title": "Fungsi dan grafiknya", "file": "1-fungsi-grafik.md"},
+    {"id": "e483d554-feac-4c03-8080-03d71af26f38", "title": "Garis lurus", "file": "2-garis-lurus.md"},
+    {"id": "3919370b-33cb-4770-9a96-9f16d77731b0", "title": "Parabola", "file": "3-parabola.md"},
+    {"id": "97f3b38b-5916-42d8-996b-9c901a6dfcdf", "title": "Menggeser dan mencerminkan grafik", "file": "4-transformasi.md"},
+    {"id": "9abd3db8-fe74-4864-95a4-83948826b802", "title": "Komposisi fungsi", "file": "5-komposisi.md"},
+    {"id": "072a9c7e-0a50-4112-83ae-1f540976b472", "title": "Fungsi invers", "file": "6-invers.md"}
+  ]
+}

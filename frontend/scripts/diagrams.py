@@ -909,6 +909,135 @@ def partial_sums():
          *(label(p(n, 0)[0], 328, f'{{{n}}}', 'middle', 22) for n in range(1, 8)), label(104, 44, 'jumlah sebagian', size=20), label(612, 352, 'banyak suku', 'end', 20))
 
 
+def photocopy_cost():
+    o = (90, 300)
+    p = plane(o, 3.2, 8)
+    save('biaya-fotokopi', axes(o, o[0], 610, 34, 300), guide((o[0], p(0, 20)[1]), p(100, 20), p(100, 0)), guide(p(80, 20), p(80, 0)),
+         line(p(0, 0), p(100, 25)), line(p(100, 20), p(155, 31)), hole(p(100, 25)), dot(p(80, 20)), dot(p(100, 20)),
+         *(label(p(n, 0)[0], 328, f'{{{n}}}', 'middle', 22) for n in (80, 100, 150)), label(76, p(0, 20)[1] + 8, '{20}', 'end', 22),
+         label(104, 44, 'biaya (ribu rupiah)', size=20), label(608, 289, 'lembar', 'end', 20))
+
+
+def vertical_line_test():
+    left, ring = (165, 250), (475, 165)
+    save('uji-garis-tegak', curve(lambda x: left[1] - .02 * (x - left[0]) ** 2, 65, 265), line((215, 30), (215, 280), stroke=RED), dot((215, 200)),
+         circle(ring, 95, width=4), line((515, 30), (515, 280), stroke=RED), *(dot((515, ring[1] + s * math.sqrt(95 ** 2 - 40 ** 2))) for s in (-1, 1)),
+         label(165, 326, 'fungsi', 'middle'), label(475, 326, 'bukan fungsi', 'middle'))
+
+
+def graph_shadows():
+    o = (120, 300)
+    p = plane(o, 76, 48)
+    f = lambda x: (x - 2) ** 2 / 4 + 1
+    save('bayangan-grafik', axes(o, 80, 610, 34, 325), guide(p(1, 0), p(1, f(1))), guide(p(6, 0), p(6, 5)), guide(p(0, 5), p(6, 5)), guide(p(0, 1), p(2, 1)),
+         line(p(1, 0), p(6, 0), stroke=YELLOW, width=12), line(p(0, 1), p(0, 5), stroke=YELLOW, width=12),
+         line(*(p(1 + i / 20, f(1 + i / 20)) for i in range(101)), width=4), *(circle(p(*q), 7, fill=INK, stroke='#fff', width=2) for q in ((1, f(1)), (6, 5))), dot(p(2, 1)),
+         *(label(p(v, 0)[0], 334, f'{{{v}}}', 'middle', 22) for v in (1, 2, 6)), *(label(104, p(0, v)[1] + 8, f'{{{v}}}', 'end', 22) for v in (1, 5)),
+         label(p(3.5, 0)[0] + 20, 334, 'daerah asal', 'middle', 20), label(136, 164, 'daerah hasil', size=20))
+
+
+def burning_candle():
+    o = (90, 300)
+    p = plane(o, 52, 10)
+    save('lilin-terbakar', area(p(2, 18), p(2, 12), p(4, 12)), axes(o, o[0], 610, 34, 300), line(p(0, 24), p(8, 0), width=4), line(p(2, 18), p(2, 12), p(4, 12), width=2),
+         dot(p(0, 24)), dot(p(8, 0)), label(p(2, 0)[0] - 12, 158, '{6}', 'end', 22), label(p(3, 0)[0], 206, '{2}', 'middle', 22),
+         label(76, 68, '{24}', 'end', 22), label(p(8, 0)[0], 332, '{8}', 'middle', 22), label(106, 40, 'tinggi (cm)', size=20), label(632, 332, 'waktu (jam)', 'end', 20))
+
+
+def perpendicular_lines():
+    u, c = 58, (320, 190)
+    p = plane(c, u, u)
+    save('garis-tegak-lurus', area(p(0, 0), p(0, 2), p(1, 2)), area(p(0, 0), p(-2, 0), p(-2, 1)), line(p(0, 0), p(0, 2), p(1, 2), width=2), line(p(0, 0), p(-2, 0), p(-2, 1), width=2),
+         line(p(-1.25, -2.5), p(1.4, 2.8), width=4), line(p(-4, 2), p(4, -2), stroke=RED, width=4),
+         line(*(plane(c, 1, 1)(*q) for q in ((8, 16), (24, 8), (16, -8))), width=2),
+         label(p(.5, 0)[0], 64, '{1}', 'middle', 22), label(310, 124, '{2}', 'end', 22), label(p(-1, 0)[0], 216, '{2}', 'middle', 22), label(p(-2, 0)[0] - 10, 169, '{1}', 'end', 22),
+         label(416, 52, 'gradien {2}', size=22), label(545, 234, 'gradien {−1/2}', 'middle', 22, RED))
+
+
+def fountain():
+    o = (110, 300)
+    p = plane(o, 105, 60)
+    save('air-mancur', line((40, 300), (610, 300), stroke=GREY, width=2), line((110, 34), (110, 300), stroke=GREY, width=2),
+         line(p(2, 0), p(2, 4.45), stroke=GREY, width=2, dash='10 8'), line(*(p(x / 25, x / 25 * (4 - x / 25)) for x in range(101)), width=4), guide(p(0, 4), p(2, 4)),
+         dot(p(0, 0)), dot(p(4, 0)), dot(p(2, 4)), label(p(2, 4)[0] + 14, 52, '{(2, 4)}', size=22, fill=RED), label(96, 68, '{4}', 'end', 22),
+         *(label(p(v, 0)[0], 332, f'{{{v}}}', 'middle', 22) for v in (0, 2, 4)), label(p(2, 0)[0] + 12, 190, '*x*{ = 2}', size=22), label(122, 32, 'tinggi (m)', size=20), label(632, 332, 'jarak (m)', 'end', 20))
+
+
+def parabola_widths():
+    o, tall = (320, 300), 255
+    arch = lambda a: curve(lambda x: o[1] - a * 50 * ((x - o[0]) / 50) ** 2, o[0] - 50 * math.sqrt(tall / 50 / a), o[0] + 50 * math.sqrt(tall / 50 / a), stroke=RED if a == 1 else INK)
+    save('lebar-parabola', axes(o, 60, 580, 30, 325), arch(2), arch(1), arch(.25), label(388, 38, '*y*{ = 2}*x*{²}', 'middle', 20), label(480, 86, '*y*{ = }*x*{²}', 'middle', 22, RED), label(520, 250, '*y*{ = }*x*{²/4}', 'middle', 22))
+
+
+def tides():
+    x0, y0 = 80, 175
+    wave = lambda shift: lambda x: y0 - 85 * math.sin((x - x0 - shift) / 340 * 2 * math.pi)
+    save('pasang-surut', line((x0, 34), (x0, 300), (610, 300), stroke=GREY, width=2), curve(wave(0), x0, 590), curve(wave(50), x0, 590, stroke=RED),
+         guide((x0 + 85, 90), (x0 + 85, 62)), guide((x0 + 135, 90), (x0 + 135, 62)), arrow((x0 + 85, 62), (x0 + 135, 62)),
+         label(x0 + 146, 68, '{50} menit', size=20, fill=RED), label(296, 292, 'hari ini', 'middle', 22), label(424, 254, 'besok', size=22, fill=RED),
+         label(94, 42, 'tinggi air', size=20), label(608, 332, 'waktu', 'end', 20))
+
+
+def shifted_parabola():
+    o = (220, 290)
+    p = plane(o, 52, 52)
+    bowl = lambda a, b, color: line(*(p(a + i / 40, b + (i / 40) ** 2) for i in range(-86, 87) if b + (i / 40) ** 2 <= 4.65), stroke=color, width=4)
+    save('geser-parabola', axes(o, 70, 590, 34, 330), bowl(0, 0, INK), bowl(3, 1, RED), guide(p(0, 0), p(3, 0), p(3, 1)), arrow(p(.2, .07), p(2.78, .93), stroke=GREY),
+         circle(o, 7, fill=INK, stroke='#fff', width=2), dot(p(3, 1)), label(p(1.5, 0)[0], 320, '{3}', 'middle', 22), label(p(3, 0)[0] + 12, 272, '{1}', size=22),
+         label(104, 40, '*y*{ = }*x*{²}', 'end', 22), label(p(3, 1)[0], 196, '{(3, 1)}', 'middle', 20, RED), label(400, 324, '*y*{ = (}*x*{ − 3)² + 1}', size=22, fill=RED))
+
+
+def mirrored_root():
+    o = (320, 180)
+    p = plane(o, 30, 44)
+    root = lambda sx, sy, color: line(*(p(sx * (i / 20) ** 2, sy * i / 20) for i in range(59)), stroke=color, width=4)
+    save('cermin-akar', axes(o, 50, 590, 24, 336), guide(p(4, 2), p(4, -2)), guide(p(4, 2), p(-4, 2)), root(1, 1, INK), root(1, -1, RED), root(-1, 1, RED),
+         circle(p(4, 2), 7, fill=INK, stroke='#fff', width=2), dot(p(4, -2)), dot(p(-4, 2)),
+         label(510, 40, '*y*{ = √}*x*', 'middle', 22), label(510, 338, '*y*{ = −√}*x*', 'middle', 22, RED), label(130, 40, '*y*{ = √(−}*x*{)}', 'middle', 22, RED))
+
+
+def machine_row(y, texts, colors, names):
+    shapes = []
+    for i, text in enumerate(texts):
+        shapes.append(label(58 + 264 * i, y + 9, text, 'middle', 28, RED if i == 2 else INK))
+    for i, (color, name) in enumerate(zip(colors, names)):
+        x = 122 + 264 * i
+        shapes += [box(x, y - 30, 136, 60, color), label(x + 68, y + 8, name, 'middle', 21), arrow((x - 34, y), (x - 7, y), stroke=INK), arrow((x + 143, y), (x + 170, y), stroke=INK)]
+    return ''.join(shapes)
+
+
+def two_orders():
+    save('dua-urutan', label(320, 50, 'diskon dulu', 'middle', 22), machine_row(105, ('{200}', '{160}', '{130}'), (YELLOW, '#fff'), ('diskon {20%}', 'voucher')),
+         label(320, 215, 'voucher dulu', 'middle', 22), machine_row(270, ('{200}', '{170}', '{136}'), ('#fff', YELLOW), ('voucher', 'diskon {20%}')),
+         label(320, 340, 'dalam ribuan rupiah', 'middle', 20))
+
+
+def chained_machines():
+    shapes = [label(28, 189, '*x*', 'middle', 28), label(268, 189, '*f*{(}*x*{)}', 'middle', 26), label(564, 189, '*g*{(}*f*{(}*x*{))}', 'middle', 26, RED)]
+    for x, color, name in ((90, YELLOW, '*f*'), (352, '#fff', '*g*')):
+        shapes += [box(x, 130, 100, 100, color), label(x + 50, 192, name, 'middle', 40), arrow((x - 42, 180), (x - 8, 180), stroke=INK), arrow((x + 108, 180), (x + 140, 180), stroke=INK)]
+    save('mesin-berantai', *shapes, label(140, 270, 'pertama', 'middle', 22), label(402, 270, 'kedua', 'middle', 22))
+
+
+def mirrored_inverse():
+    o = (250, 250)
+    p = plane(o, 46, 46)
+    save('cermin-invers', axes(o, 60, 590, 24, 340), line(p(-1.8, -1.8), p(4.7, 4.7), stroke=GREY, dash='10 8', width=2), line(p(.1, -1.8), p(3.4, 4.8), width=4), line(p(-3.6, -.8), p(6.6, 4.3), stroke=RED, width=4),
+         line(p(3, 4), p(4, 3), stroke=GREY, width=2, dash='2 7'), circle(p(3, 4), 7, fill=INK, stroke='#fff', width=2), dot(p(4, 3)),
+         label(p(3, 4)[0] - 14, 72, '{(3, 4)}', 'end', 22), label(p(4, 3)[0] + 12, 134, '{(4, 3)}', size=22, fill=RED),
+         label(270, 322, '*y*{ = 2}*x*{ − 2}', size=22), label(118, 200, '*y*{ = }*x*{/2 + 1}', 'middle', 22, RED), label(478, 34, '*y*{ = }*x*', size=20))
+
+
+def horizontal_line_test():
+    base, scale = 270, .021
+    full = lambda c, start: curve(lambda x: base - scale * (x - c) ** 2, c + start, c + 104)
+    reach = math.sqrt(110 / scale)
+    save('uji-garis-mendatar', line((40, base), (290, base), stroke=GREY, width=2), line((350, base), (600, base), stroke=GREY, width=2),
+         full(165, -104), line((48, 160), (282, 160), stroke=RED), dot((165 - reach, 160)), dot((165 + reach, 160)),
+         full(445, 0), line((358, 160), (592, 160), stroke=RED), dot((445 + reach, 160)), circle((445, base), 7, fill=INK, stroke='#fff', width=2),
+         label(165, 312, 'semua *x*', 'middle', 22), label(475, 312, '*x*{ ≥ 0}', 'middle', 22), label(165, 344, 'tidak ada invers', 'middle', 20), label(475, 344, 'ada invers', 'middle', 20))
+
+
 OUT.mkdir(parents=True, exist_ok=True)
 for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, ferris_wheel, sine_equation, labelled_triangle, home_to_school,
              taxi_fare, limit_hole, parking_fee, secant_tangent, absolute_value, peak_and_valley, garden, thin_rectangles,
@@ -920,5 +1049,7 @@ for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, 
              paper_stacks, falling_powers, square_of_fifty, compound_interest, half_life, log_round_trip, mirrored_curves, doubling_time,
              two_scales, straightened_growth,
              matchsticks, fibonacci_squares, dots_on_line, double_staircase, odd_layers, message_tree, bouncing_ball, chessboard,
-             halved_square, partial_sums):
+             halved_square, partial_sums,
+             photocopy_cost, vertical_line_test, graph_shadows, burning_candle, perpendicular_lines, fountain, parabola_widths, tides, shifted_parabola,
+             mirrored_root, two_orders, chained_machines, mirrored_inverse, horizontal_line_test):
     draw()
