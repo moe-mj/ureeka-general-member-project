@@ -1,0 +1,13 @@
+{
+  "id": "6f2ae3d1-c76d-4a9d-90a2-30fdddd74ab8",
+  "title": "Peluang dan Kombinatorika",
+  "description": "Menghitung banyak kemungkinan tanpa mendaftarnya, lalu memakainya untuk mencari peluang.",
+  "lessons": [
+    {"id": "b0d62f28-22f7-45b5-9a56-67471dcbb995", "title": "Aturan perkalian", "file": "1-aturan-perkalian.md"},
+    {"id": "4dc977cd-ec73-4170-ab09-5a245d98d624", "title": "Permutasi", "file": "2-permutasi.md"},
+    {"id": "e2f9923b-61c1-458f-88a4-6c81d9f74d23", "title": "Kombinasi", "file": "3-kombinasi.md"},
+    {"id": "d3f6de93-2f79-40a4-ad30-0140a7751888", "title": "Segitiga Pascal", "file": "4-segitiga-pascal.md"},
+    {"id": "cf65b4b6-9a9d-4a46-b632-3ada755de466", "title": "Peluang dengan menghitung", "file": "5-peluang-menghitung.md"},
+    {"id": "079f5706-9090-4091-b394-e5c9a079d290", "title": "Peluang bersyarat", "file": "6-peluang-bersyarat.md"}
+  ]
+}

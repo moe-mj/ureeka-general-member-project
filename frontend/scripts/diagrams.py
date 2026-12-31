@@ -1038,6 +1038,129 @@ def horizontal_line_test():
          label(165, 312, 'semua *x*', 'middle', 22), label(475, 312, '*x*{ ≥ 0}', 'middle', 22), label(165, 344, 'tidak ada invers', 'middle', 20), label(475, 344, 'ada invers', 'middle', 20))
 
 
+def menu_tree():
+    start, mains = (56, 160), [(250, y) for y in (56, 160, 264)]
+    shapes = []
+    for (x, y), name in zip(mains, ('ayam', 'ikan', 'tempe')):
+        shapes += [line(start, (x - 52, y), width=2), box(x - 52, y - 22, 104, 44, YELLOW), label(x, y + 8, name, 'middle', 22)]
+        for d, side in ((-27, 'bayam'), (27, 'kol')):
+            shapes += [line((x + 52, y), (442, y + d), width=2), label(456, y + d + 8, side, size=22)]
+    save('pohon-menu', *shapes, circle(start, 8, fill=INK), label(250, 344, '{3} lauk', 'middle', 22), label(484, 344, '{2} sayur', 'middle', 22),
+         line((556, 20), (570, 20), (570, 300), (556, 300), stroke=RED), label(604, 171, '{6}', 'middle', 34, RED))
+
+
+def pin_slots():
+    shapes = []
+    for i, n in enumerate((10, 9, 8, 7)):
+        x = 54 + 144 * i
+        shapes += [box(x, 110, 100, 110, YELLOW), label(x + 50, 183, f'{{{n}}}', 'middle', 46), label(x + 50, 256, f'angka ke-{i + 1}', 'middle', 20)]
+        if i:
+            shapes.append(label(x - 22, 178, '{×}', 'middle', 30))
+    save('empat-angka', label(320, 74, 'banyak pilihan', 'middle', 22), *shapes, label(320, 316, '{10 × 9 × 8 × 7 = 5040}', 'middle', 24, RED))
+
+
+def podium():
+    ground, shapes = 290, []
+    for x, high, name, n, color in ((250, 180, 'emas', 8, YELLOW), (110, 130, 'perak', 7, '#fff'), (390, 95, 'perunggu', 6, '#fff')):
+        shapes += [box(x, ground - high, 140, high, color), label(x + 70, ground - high + 62, f'{{{n}}}', 'middle', 44, RED), label(x + 70, 322, name, 'middle', 22)]
+    save('podium', *shapes, label(320, 72, 'banyak kemungkinan', 'middle', 22))
+
+
+def round_table():
+    shapes = []
+    for cx, names in ((148, 'ABCD'), (492, 'DABC')):
+        c = (cx, 170)
+        shapes.append(circle(c, 70, fill='#fff'))
+        for i, name in enumerate(names):
+            seat = at(c, 108, 90 - 90 * i)
+            shapes += [circle(seat, 25, fill=YELLOW if name == 'A' else '#fff'), label(seat[0], seat[1] + 9, name, 'middle', 24)]
+    save('meja-bundar', *shapes, label(320, 183, '{=}', 'middle', 40, RED), label(492, 178, 'diputar', 'middle', 20), label(320, 340, 'tetangga setiap orang tetap sama', 'middle', 22))
+
+
+def one_team():
+    shapes = []
+    for i, order in enumerate(('ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA')):
+        y = 48 + 49 * i
+        shapes += [box(70, y - 19, 120, 38, '#fff', 2), label(130, y + 8, ' '.join(order), 'middle', 22), line((198, y), (388, 170), stroke=GREY, width=2)]
+    save('satu-tim', *shapes, circle((480, 170), 88, fill=YELLOW), *(label(480 + dx, 180 + dy, n, 'middle', 30) for n, dx, dy in (('A', 0, -34), ('B', -34, 26), ('C', 34, 26))),
+         label(130, 344, '{3! = 6} urutan', 'middle', 22), label(480, 300, '{1} tim', 'middle', 22, RED))
+
+
+def handshakes():
+    c = (240, 180)
+    people = [at(c, 140, 90 + 60 * i) for i in range(6)]
+    pairs = [(a, b) for i, a in enumerate(people) for b in people[i + 1:]]
+    assert len(pairs) == 15
+    save('jabat-tangan', *(line(a, b, width=2) for a, b in pairs), *(circle(p, 15, fill=YELLOW) for p in people),
+         label(500, 166, '{6} orang', 'middle', 24), label(500, 206, '{15} jabat tangan', 'middle', 24, RED))
+
+
+def city_routes():
+    u, x0, y0 = 120, 130, 290
+    p = lambda i, j: (x0 + u * i, y0 - 105 * j)
+    count = lambda i, j: math.comb(i + j, j)
+    save('rute-kota', *(line(p(0, j), p(3, j), stroke=GREY) for j in range(3)), *(line(p(i, 0), p(i, 2), stroke=GREY) for i in range(4)),
+         line(p(0, 0), p(1, 0), p(1, 1), p(3, 1), p(3, 2), stroke=RED, width=6),
+         *(circle(p(i, j), 23, fill=YELLOW if (i, j) in ((0, 0), (3, 2)) else '#fff') + label(p(i, j)[0], p(i, j)[1] + 9, f'{{{count(i, j)}}}', 'middle', 24) for i in range(4) for j in range(3)),
+         label(p(0, 0)[0], 340, 'rumah', 'middle', 22), label(p(3, 2)[0], 44, 'sekolah', 'middle', 22))
+
+
+def pascal_triangle():
+    place = lambda n, r: (340 + 70 * (r - n / 2), 48 + 54 * n)
+    pair, target = ((4, 1), (4, 2)), (5, 2)
+    shapes = [line(place(*q), place(*target), stroke=RED, width=3) for q in pair]
+    for n in range(6):
+        for r in range(n + 1):
+            x, y = place(n, r)
+            marked = (n, r) in pair or (n, r) == target
+            shapes.append((circle((x, y), 21, fill=YELLOW if marked else '#fff', width=2 if marked else 0, stroke=INK if marked else '#fff')) + label(x, y + 9, f'{{{math.comb(n, r)}}}', 'middle', 24))
+        shapes.append(label(96, 56 + 54 * n, f'baris {{{n}}}', 'end', 18, GREY))
+    save('segitiga-pascal', *shapes)
+
+
+def five_coins():
+    base, wide = 290, 74
+    shapes = []
+    for k in range(6):
+        x, n = 74 + 84 * k, math.comb(5, k)
+        shapes += [box(x, base - 21 * n, wide, 21 * n, YELLOW if k == 3 else '#fff'), label(x + wide / 2, base - 21 * n - 12, f'{{{n}}}', 'middle', 24, RED if k == 3 else INK), label(x + wide / 2, 320, f'{{{k}}}', 'middle', 22)]
+    save('lima-koin', line((50, base), (600, base), stroke=GREY, width=2), *shapes, label(322, 350, 'banyak gambar', 'middle', 20), label(50, 44, 'banyak hasil', size=20))
+
+
+def birthdays():
+    o = (90, 300)
+    p = plane(o, 8.2, 245)
+    chance, points = 1.0, []
+    for n in range(1, 61):
+        chance *= (366 - n) / 365
+        points.append(p(n, 1 - chance))
+        if n == 23:
+            half = 1 - chance
+        if n == 50:
+            most = 1 - chance
+    assert round(half, 3) == .507 and round(most, 2) == .97
+    save('ulang-tahun', axes(o, o[0], 610, 34, 300), guide((o[0], p(0, half)[1]), p(23, half), p(23, 0)), guide((o[0], p(0, most)[1]), p(50, most), p(50, 0)),
+         line(*points, width=4), dot(p(23, half)), dot(p(50, most)), label(78, p(0, half)[1] + 8, '{51%}', 'end', 20, RED), label(78, p(0, most)[1] + 8, '{97%}', 'end', 20),
+         *(label(p(n, 0)[0], 328, f'{{{n}}}', 'middle', 22) for n in (10, 23, 50)), label(104, 40, 'peluang ada yang sama', size=20), label(608, 352, 'banyak orang', 'end', 20))
+
+
+def even_die():
+    shapes = []
+    for i in range(6):
+        x, even = 38 + 96 * i, i % 2 == 1
+        color = RED if i == 5 else INK if even else GREY
+        shapes += [box(x, 120, 80, 80, YELLOW) if even else line((x, 120), (x + 80, 120), (x + 80, 200), (x, 200), stroke=GREY, width=2, close=True), label(x + 40, 174, f'{{{i + 1}}}', 'middle', 38, color)]
+    save('dadu-genap', label(320, 72, 'diketahui: hasilnya genap', 'middle', 24), *shapes, label(320, 268, 'tersisa {3} kemungkinan, salah satunya {6}', 'middle', 22), label(320, 314, '{1/3}', 'middle', 32, RED))
+
+
+def test_results():
+    top, middle, bottom = 24, 134, 254
+    node = lambda x, y, n, text, fill='#fff', color=INK: box(x - 62, y, 124, 68, fill) + label(x, y + 31, f'{{{n}}}', 'middle', 26, color) + label(x, y + 56, text, 'middle', 18, color)
+    links = [((320, top + 68), (170, middle)), ((320, top + 68), (470, middle)), ((170, middle + 68), (90, bottom)), ((170, middle + 68), (240, bottom)), ((470, middle + 68), (400, bottom)), ((470, middle + 68), (550, bottom))]
+    save('hasil-tes', *(line(a, b, width=2) for a, b in links), node(320, top, 1000, 'orang'), node(170, middle, 10, 'sakit'), node(470, middle, 990, 'sehat'),
+         node(90, bottom, 9, 'positif', YELLOW, RED), node(240, bottom, 1, 'negatif'), node(400, bottom, 99, 'positif', YELLOW), node(550, bottom, 891, 'negatif'))
+
+
 OUT.mkdir(parents=True, exist_ok=True)
 for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, ferris_wheel, sine_equation, labelled_triangle, home_to_school,
              taxi_fare, limit_hole, parking_fee, secant_tangent, absolute_value, peak_and_valley, garden, thin_rectangles,
@@ -1051,5 +1174,6 @@ for draw in (radian, right_triangle, tree, unit_circle, reference_angle, waves, 
              matchsticks, fibonacci_squares, dots_on_line, double_staircase, odd_layers, message_tree, bouncing_ball, chessboard,
              halved_square, partial_sums,
              photocopy_cost, vertical_line_test, graph_shadows, burning_candle, perpendicular_lines, fountain, parabola_widths, tides, shifted_parabola,
-             mirrored_root, two_orders, chained_machines, mirrored_inverse, horizontal_line_test):
+             mirrored_root, two_orders, chained_machines, mirrored_inverse, horizontal_line_test,
+             menu_tree, pin_slots, podium, round_table, one_team, handshakes, city_routes, pascal_triangle, five_coins, birthdays, even_die, test_results):
     draw()
