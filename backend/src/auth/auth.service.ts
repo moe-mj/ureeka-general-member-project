@@ -6,6 +6,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
+import { Prisma } from '../generated/prisma/client';
 
 // Compared against when the email is unknown, so both cases take equally long.
 const UNKNOWN_USER_HASH = bcrypt.hashSync('no such user', 10);
@@ -29,13 +30,24 @@ export class AuthService {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user = await this.prisma.user.create({
-      data: {
-        email,
-        password: hashedPassword,
-        name,
-      },
-    });
+    const user = await this.prisma.user
+      .create({
+        data: {
+          email,
+          password: hashedPassword,
+          name,
+        },
+      })
+      .catch((error: unknown) => {
+        // Two sign-ups with one email at the same moment both pass the check above.
+        if (
+          error instanceof Prisma.PrismaClientKnownRequestError &&
+          error.code === 'P2002'
+        ) {
+          throw new BadRequestException('This email has been used');
+        }
+        throw error;
+      });
 
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { password: _, ...userFinal } = user;
@@ -45,7 +57,11 @@ export class AuthService {
   async login(data: { email: string; password: string }) {
     const { email, password } = data;
 
-    const user = await this.prisma.user.findUnique({ where: { email } });
+    const match = await this.prisma.user.findUnique({ where: { email } });
+    // The database treats "é" and "e" as equal. Accepting such a spelling would
+    // give each one its own login limit for the same account.
+    const user =
+      match?.email.toLowerCase() === email.toLowerCase() ? match : null;
     const isPasswordValid = await bcrypt.compare(
       password,
       user?.password ?? UNKNOWN_USER_HASH,

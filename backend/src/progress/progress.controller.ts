@@ -1,6 +1,7 @@
 import { Controller, Get, Param, Post, UseGuards, Req } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../jwt/jwt-auth.guard';
+import { UserThrottlerGuard } from '../throttle/throttle.guards';
 import { ProgressService } from './progress.service';
 import { Request } from 'express';
 
@@ -12,7 +13,7 @@ interface AuthRequest extends Request {
 
 @ApiTags('Progress')
 @ApiBearerAuth()
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, UserThrottlerGuard)
 @Controller('progress')
 export class ProgressController {
   constructor(private progressService: ProgressService) {}

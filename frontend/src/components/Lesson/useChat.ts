@@ -15,14 +15,24 @@ export interface Message {
 type Outgoing = Omit<Message, 'id' | 'role'>;
 
 const HISTORY = 12;
+/* The server refuses prompts over 20,000 characters, so older messages are left out first. */
+const MAX_PROMPT = 18_000;
 
 const spoken = ({ role, text, prompt }: Message) =>
   `${role === 'user' ? 'Student' : 'Acel'}: ${prompt ?? text}`;
 
 function buildPrompt(message: Message, history: Message[]) {
   const latest = message.prompt ?? message.text;
-  if (history.length === 0) return latest;
-  return `Our conversation so far:\n${history.slice(-HISTORY).map(spoken).join('\n')}\n\nThe student now says: ${latest}`;
+  const recent: string[] = [];
+  let room = MAX_PROMPT - latest.length;
+  for (const past of history.slice(-HISTORY).reverse()) {
+    const line = spoken(past);
+    room -= line.length + 1;
+    if (room < 0) break;
+    recent.unshift(line);
+  }
+  if (recent.length === 0) return latest;
+  return `Our conversation so far:\n${recent.join('\n')}\n\nThe student now says: ${latest}`;
 }
 
 export function useChat(moduleId: string) {

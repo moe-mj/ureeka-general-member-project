@@ -1,28 +1,27 @@
 import 'dotenv/config';
-import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { setup } from './setup';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  // Behind Vercel's proxy, read the visitor's address and not the proxy's.
-  app.set('trust proxy', 1);
+  setup(app);
 
-  app.setGlobalPrefix('api');
-  app.useGlobalPipes(new ValidationPipe());
+  // The API docs are for development, not for visitors of the live site.
+  if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+    const config = new DocumentBuilder()
+      .setTitle('Ureeka-Project-API')
+      .setDescription('The APIs used in this project')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
 
-  const config = new DocumentBuilder()
-    .setTitle('Ureeka-Project-API')
-    .setDescription('The APIs used in this project')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('swagger', app, document);
+    const document = SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup('swagger', app, document);
+  }
 
   app.enableCors({
     origin: [process.env.FRONTEND, process.env.FRONTEND_SECURE].filter(

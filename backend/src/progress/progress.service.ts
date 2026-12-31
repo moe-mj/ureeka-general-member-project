@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
@@ -20,6 +20,14 @@ export class ProgressService {
   }
 
   async markModuleComplete(userId: number, moduleId: string) {
+    const lesson = await this.prisma.module.findUnique({
+      where: { id: moduleId },
+      select: { id: true },
+    });
+    if (!lesson) {
+      throw new NotFoundException(`Module with ID ${moduleId} not found`);
+    }
+
     return this.prisma.userProgress.upsert({
       where: {
         userId_moduleId: { userId: String(userId), moduleId },

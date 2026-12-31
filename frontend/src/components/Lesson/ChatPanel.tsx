@@ -94,6 +94,7 @@ function ChatPanel({ chat, onQuiz, onClose }: ChatPanelProps) {
         <textarea
           ref={input}
           rows={2}
+          maxLength={4000}
           name="message"
           aria-label="Message to Acel"
           placeholder="Type your question or answer…"
